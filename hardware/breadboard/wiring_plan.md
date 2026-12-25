@@ -1,8 +1,14 @@
 # Unimote: Anschlussplan Breadboard (Phase 1)
 
-![Breadboard-Aufbau](breadboard_phase1.png)
+Der Aufbau hat fünf Schritte, jeder mit eigenem Bild:
 
-Strom kommt in Phase 1 nur über USB. Die 9V-Batterie kommt erst dazu, wenn alle Tests laufen.
+1. Nano und Strom
+2. Taster und grüne LED
+3. Empfänger KY-022
+4. Sender mit TSAL-LED
+5. 9V-Batterie, erst wenn alle Tests klappen
+
+Bis Schritt 4 kommt der Strom über das USB-Kabel.
 
 ## Pinbelegung
 
@@ -19,11 +25,12 @@ Die Pins bleiben wie ursprünglich geplant. IRremote 4.7.1 fragt den Empfänger 
 ## Teile
 
 - Arduino Nano, KY-022, 2 Taster, grüne LED, Jumperkabel
-- 1 × TSAL-Infrarot-LED (ersetzt den KY-005, der im Diodentest keinen Wert zeigte)
+- 1 × TSAL-Infrarot-LED (statt des KY-005, mit Transistor für mehr Reichweite)
 - 1 × Transistor PN2222 aus dem Elegoo-Kit
 - 2 × 330 Ω (orange-orange-schwarz-schwarz-braun): grüne LED und Transistor
 - 3 × 100 Ω (braun-schwarz-schwarz-schwarz-braun): IR-LED
 - 1 × Elko 100 µF aus dem Elegoo-Kit
+- Für Schritt 5: 9V-Block, Batterieclip mit zwei Kabeln, Schiebeschalter
 
 Widerstände zur Sicherheit mit dem Multimeter nachmessen.
 
@@ -47,7 +54,7 @@ Eine LED lässt Strom nur in eine Richtung durch. Das Multimeter schickt einen w
 1. Rote Spitze an das lange Bein (Plus), schwarze an das kurze Bein (Minus). Es sollen etwa 0,9 bis 1,3 V erscheinen.
 2. Spitzen tauschen. Jetzt soll „OL“ stehen.
 
-Man sieht dabei kein Leuchten, denn Infrarot ist unsichtbar.
+Man sieht dabei kein Leuchten, denn Infrarot ist unsichtbar. Bleibt es in beide Richtungen bei „OL“, sagt das allein noch nicht, dass die LED kaputt ist. Dann entscheidet der Kameratest: Die LED leuchtet über einen Widerstand, und die Handykamera macht das Infrarotlicht sichtbar.
 
 ### Messung 1b: Anschlüsse am Transistor PN2222
 
@@ -64,24 +71,39 @@ Der Transistor ist ein elektronischer Schalter. Der Nano gibt ihm nur einen klei
 
 ## Verdrahtung Schritt für Schritt
 
-Das USB-Kabel ist bei jedem Umstecken abgezogen. Bei einem anderen Breadboard zählen die Verbindungen, nicht die Spaltennummern. „→“ heißt: ein Kabel von hier nach dort.
+- Das USB-Kabel ist bei jedem Umstecken abgezogen.
+- „→“ heißt: ein Kabel von hier nach dort.
+- Im Bild ist alles Neue kräftig, das schon Gebaute blass. Die Nummern im Bild sind dieselben wie im Text.
+- D2 bis D9 sind Aufdrucke am Nano, also Namen von Pins. Mit der Reihenfolge der Schritte haben sie nichts zu tun.
+- Bei einem anderen Breadboard zählen die Verbindungen, nicht die Spaltennummern.
 
-**A. Nano und Versorgung**
+### Schritt 1: Nano und Strom
 
-1. Nano über die Mittelrinne in Spalte 1 bis 15 stecken, USB-Buchse nach links, Pins in Reihe h und d.
-2. Rot: a12 (5V) → untere Plus-Schiene.
-3. Schwarz: a14 (GND) → untere Minus-Schiene.
-4. Schwarz: untere Minus-Schiene → obere Minus-Schiene.
+![Schritt 1](step_1_power.png)
+
+1. Nano über die Mittelrinne in Spalte 1 bis 15 stecken, Pins in Reihe h und d. Die USB-Buchse zeigt nach links über den Rand hinaus, damit das Kabel gut hineinpasst.
+2. Rot: a12 (Pin 5V) → untere Plus-Schiene.
+3. Schwarz: a14 (Pin GND) → untere Minus-Schiene.
+4. Schwarz: untere Minus-Schiene → obere Minus-Schiene, bei Spalte 16.
+
+Spalte 17 bis 19 in der unteren Hälfte bleibt frei. Dort kommt später der Schalter für die Batterie hin.
 
 Manche Breadboards haben in der Mitte unterbrochene Schienen. Dann dort eine Brücke stecken.
 
-**B. Taster und LED**
+### Schritt 2: Taster und grüne LED
 
-5. Beide Taster über die Rinne stecken (Reihe e und f): Learn in Spalte 38 und 40, Send in Spalte 45 und 47.
-6. Learn: i11 (D2) → g38. Schwarz: d40 → Minus.
-7. Send: j10 (D3) → g45. Schwarz: d47 → Minus.
-8. LED-Leitung: j8 (D5) → h52. 330 Ω von g52 nach g56.
-9. LED: langes Bein in f56, kurzes Bein in f57. Schwarz: h57 → obere Minus-Schiene.
+![Schritt 2](step_2_buttons_led.png)
+
+1. Learn-Taster über die Rinne stecken (Reihe e und f), Spalte 38 und 40.
+2. Send-Taster ebenso, Spalte 45 und 47.
+3. Grün: i11 (Pin D2) → g38.
+4. Orange: j10 (Pin D3) → g45.
+5. Schwarz: d40 → untere Minus-Schiene.
+6. Schwarz: d47 → untere Minus-Schiene.
+7. Blau: j8 (Pin D5) → h52.
+8. Widerstand 330 Ω: g52 → g56.
+9. Grüne LED: langes Bein in f56, kurzes Bein in f57.
+10. Schwarz: h57 → obere Minus-Schiene.
 
 Die Tasteranschlüsse liegen absichtlich diagonal. So stimmt es auch, wenn der Taster um 90° gedreht steckt.
 
@@ -89,28 +111,59 @@ Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunk
 
 **Test:** `test_01_buttons_led` hochladen (Anleitung unten). Learn drücken: LED blinkt 3-mal kurz. Send drücken: LED blinkt 10-mal schnell. Sonst bleibt sie aus.
 
-**C. Empfänger KY-022** (USB vorher abstecken)
+### Schritt 3: Empfänger KY-022
 
-10. Das Modul steht senkrecht im Breadboard. Die Seite mit dem schwarzen Empfängerbauteil zeigt vom Breadboard weg nach außen. S in a20, Mitte (+) in a21, „−“ in a22. Immer nach dem Aufdruck am Modul prüfen, nicht nach der Position.
-11. Gelb: j9 (D4) → e20. Rot: b21 → Plus. Schwarz: c22 → Minus.
+![Schritt 3](step_3_receiver.png)
 
-**Test:** `test_02_receiver` hochladen und den Seriellen Monitor öffnen. Eine Fernbedienung aus etwa 20 bis 50 cm auf das schwarze Bauteil am KY-022 richten und kurz drücken. Es erscheint ein Block mit „Protocol=…“ und vielen Zahlen. Die Zahlen sind die Ein- und Aus-Zeiten des Signals in Mikrosekunden.
+1. Das Modul steht senkrecht im Breadboard. Die Seite mit dem schwarzen Empfängerbauteil zeigt nach außen. S in a20, Mitte (+) in a21, „−“ in a22. Immer nach dem Aufdruck am Modul prüfen, nicht nach der Position.
+2. Gelb: j9 (Pin D4) → e20.
+3. Rot: b21 → untere Plus-Schiene.
+4. Schwarz: c22 → untere Minus-Schiene.
 
-**D. Sender mit TSAL-LED und Transistor** (USB vorher abstecken)
+**Test Empfang:** `test_02_receiver` hochladen und den Seriellen Monitor öffnen. Eine Fernbedienung aus etwa 20 bis 50 cm auf das schwarze Bauteil am KY-022 richten und kurz drücken. Es erscheint ein Block mit „Protocol=…“ und vielen Zahlen. Die Zahlen sind die Ein- und Aus-Zeiten des Signals in Mikrosekunden.
 
-12. Transistor in d29, d30 und d31 stecken, flache Seite zur unteren Kante. Damit liegt der Emitter in Spalte 29, die Basis in 30 und der Kollektor in 31.
-13. Violett: i4 (D9) → e25. Einen 330-Ω-Widerstand von c25 nach c30 (Basis).
-14. Schwarz: a29 (Emitter) → Minus.
-15. TSAL-LED: **kurzes** Bein in a31, **langes** Bein in a32. Die Beine vorher vorsichtig um 90° biegen, sodass die LED waagrecht über die untere Kante nach außen schaut, in dieselbe Richtung wie der Empfänger.
-16. Einen 100-Ω-Widerstand von b32 nach b36. Rot: a36 → Plus.
-17. Elko 100 µF: langes Bein in die Plus-Schiene, kurzes Bein (Seite mit dem hellen Streifen) in die Minus-Schiene, bei Spalte 27. **Nicht vertauschen**, ein verpolter Elko kann platzen. Er liefert Strom für die kurzen Sendeimpulse.
-18. Vor dem Anstecken alles mit dem Bild vergleichen. Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
+**Test Lernen und Speichern:** `test_04_learn_store` hochladen und den Seriellen Monitor öffnen. Learn drücken, dann eine Taste der Fernbedienung. Nach 3-mal Blinken das USB-Kabel ab- und wieder anstecken und Send drücken. Es sollen dieselben Zahlen erscheinen wie vorher. Der Sender wird dafür noch nicht gebraucht.
+
+### Schritt 4: Sender mit TSAL-LED
+
+![Schritt 4](step_4_sender.png)
+
+Erst bauen, wenn die TSAL-LED im Kameratest geleuchtet hat und der Aufdruck am Transistor abgelesen ist (Messung 1b). Vorher alles vom Kameratest wieder herausnehmen, denn dieser Schritt nutzt dieselbe Stelle.
+
+1. Transistor PN2222 in d29, d30 und d31 stecken, flache Seite zur unteren Kante. Damit liegt der Emitter in Spalte 29, die Basis in 30 und der Kollektor in 31.
+2. Violett: i4 (Pin D9) → e25.
+3. Widerstand 330 Ω: c25 → c30 (Basis).
+4. Schwarz: a29 (Emitter) → untere Minus-Schiene.
+5. TSAL-LED: **kurzes** Bein in a31, **langes** Bein in a32. Die Beine vorher vorsichtig um 90° biegen, sodass die LED waagrecht über die untere Kante nach außen schaut, in dieselbe Richtung wie der Empfänger.
+6. Widerstand 100 Ω: b32 → b36.
+7. Rot: a36 → untere Plus-Schiene.
+8. Elko 100 µF bei Spalte 27: langes Bein in die untere Plus-Schiene, kurzes Bein (Seite mit dem hellen Streifen) in die untere Minus-Schiene. **Nicht vertauschen**, ein verpolter Elko kann platzen. Er liefert Strom für die kurzen Sendeimpulse.
+
+Vor dem Anstecken alles mit dem Bild vergleichen. Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
 
 **Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen.
 
 **Danach für mehr Reichweite:** USB abstecken und zwei weitere 100-Ω-Widerstände daneben stecken: c32 → c36 und d32 → d36. Drei gleiche Widerstände nebeneinander wirken wie einer mit einem Drittel des Wertes, also rund 33 Ω. So fließt etwa dreimal so viel Strom durch die LED.
 
-**Lernen und Speichern:** `test_04_learn_store` prüft Learn, das Speichern und den Neustart. Dafür reichen die Teile A bis C, der Sender wird nicht gebraucht.
+Der ganze Aufbau nach Schritt 4 auf einen Blick:
+
+![Fertiger Aufbau nach Schritt 4](breadboard_phase1.png)
+
+### Schritt 5: 9V-Batterie (erst wenn alle Tests klappen)
+
+![Schritt 5](step_5_battery.png)
+
+Damit läuft die Fernbedienung ohne PC. Das Programm bleibt im Nano gespeichert.
+
+1. Schiebeschalter in d17, d18 und d19 stecken. Ob seine Beine in die Löcher passen, ist noch nicht geprüft.
+2. Rot: c18 → c15 (Pin VIN).
+3. Rotes Kabel vom Batterieclip (+) → b17.
+4. Schwarzes Kabel vom Batterieclip (−) → untere Minus-Schiene.
+
+- Die Batterie erst ganz am Schluss an den Clip stecken. Davor die Polung mit dem Multimeter prüfen.
+- Plus kommt nur an **VIN**, niemals an den 5V-Pin oder an die Plus-Schiene.
+- Es fließen geschätzt 20 bis 25 mA, auch wenn nichts gesendet wird. Bei angenommenen 500 mAh sind das grob 20 Stunden. Der Schalter ist deshalb nötig.
+- Unter 7 V liegt die Batterie außerhalb des empfohlenen VIN-Bereichs, der Block lässt sich also nicht ganz leeren.
 
 ## Programm hochladen und Ergebnis ansehen
 
@@ -123,7 +176,7 @@ Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunk
 
 ## Platzierung
 
-IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Die Taster liegen frei daneben. So lässt sich das Breadboard schon wie die spätere Fernbedienung halten.
+IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Die Taster liegen frei daneben. Die USB-Buchse sitzt am linken Rand und bleibt zugänglich. So lässt sich das Breadboard schon wie die spätere Fernbedienung halten.
 
 ## Geprüfte Werte
 
@@ -143,10 +196,3 @@ IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Di
 ## Reichweite
 
 Ziel ist normale Zimmerdistanz. Gemessen wird am fertigen Aufbau, erst mit einem und dann mit drei 100-Ω-Widerständen. Die TSAL-LED strahlt gebündelt nach vorne, daher beim Test auf das Gerät zielen.
-
-## 9V-Batterie (nach den Tests)
-
-- Plus über den Schalter an **VIN**, Minus an **GND**. Niemals an den 5V-Pin.
-- Vor dem Anschließen die Polung mit dem Multimeter prüfen.
-- Es fließen geschätzt 20 bis 25 mA, auch wenn nichts gesendet wird. Bei angenommenen 500 mAh sind das grob 20 Stunden. Der Schalter ist deshalb nötig.
-- Unter 7 V liegt die Batterie außerhalb des empfohlenen VIN-Bereichs, der Block lässt sich also nicht ganz leeren.

@@ -20,6 +20,7 @@
 | Teil | Möglicher Einsatz |
 |---|---|
 | IR-Empfänger TSOP38238, 38 kHz, 2,5 bis 5,5 V | kompakter Ersatz für den KY-022 auf der Lochrasterplatine |
-| Schiebeschalter | Ein/Aus |
+| Schiebeschalter | Ein/Aus im Batteriebetrieb (Schritt 5) |
+| 9V-Block mit Batterieclip | Strom ohne PC (Schritt 5), Clip noch nicht bestätigt |
 | Batteriehalter 3 × AAA mit Schalter | Alternative zum 9V-Block |
 | Lochrasterplatine | kompakter Aufbau |
