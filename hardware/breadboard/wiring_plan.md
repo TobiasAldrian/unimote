@@ -77,6 +77,14 @@ Der Transistor ist ein elektronischer Schalter. Der Nano gibt ihm nur einen klei
 - D2 bis D9 sind Aufdrucke am Nano, also Namen von Pins. Mit der Reihenfolge der Schritte haben sie nichts zu tun.
 - Bei einem anderen Breadboard zählen die Verbindungen, nicht die Spaltennummern.
 
+### Kontrolle vor jedem Anstecken
+
+Nach jedem Schritt, bevor das USB-Kabel hineinkommt:
+
+1. Kabel für Kabel mit den Nummern im Bild vergleichen.
+2. **Piepstest:** Multimeter auf das Piepser-Zeichen stellen. Eine Spitze an ein Kabel in der unteren Plus-Schiene, die andere an ein Kabel in der unteren Minus-Schiene. Ein kurzer Ton am Anfang ist in Ordnung, dauerhaftes Piepsen nicht. Dann haben Plus und Minus direkten Kontakt, das ist ein Kurzschluss, und das USB-Kabel bleibt draußen.
+3. **Foto:** Gerade von oben, bei gutem Licht, sodass Spaltennummern und beide Enden jedes Kabels zu sehen sind. Das Foto im Chat schicken und erst nach dem OK anstecken.
+
 ### Schritt 1: Nano und Strom
 
 ![Schritt 1](step_1_power.png)
@@ -89,6 +97,8 @@ Der Transistor ist ein elektronischer Schalter. Der Nano gibt ihm nur einen klei
 Spalte 17 bis 19 in der unteren Hälfte bleibt frei. Dort kommt später der Schalter für die Batterie hin.
 
 Manche Breadboards haben in der Mitte unterbrochene Schienen. Dann dort eine Brücke stecken.
+
+**Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 
 ### Schritt 2: Taster und grüne LED
 
@@ -109,6 +119,8 @@ Die Tasteranschlüsse liegen absichtlich diagonal. So stimmt es auch, wenn der T
 
 Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunkel, geht aber nicht kaputt.
 
+**Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
+
 **Test:** `test_01_buttons_led` hochladen (Anleitung unten). Learn drücken: LED blinkt 3-mal kurz. Send drücken: LED blinkt 10-mal schnell. Sonst bleibt sie aus.
 
 ### Schritt 3: Empfänger KY-022
@@ -119,6 +131,8 @@ Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunk
 2. Gelb: j9 (Pin D4) → e20.
 3. Rot: b21 → untere Plus-Schiene.
 4. Schwarz: c22 → untere Minus-Schiene.
+
+**Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 
 **Test Empfang:** `test_02_receiver` hochladen und den Seriellen Monitor öffnen. Eine Fernbedienung aus etwa 20 bis 50 cm auf das schwarze Bauteil am KY-022 richten und kurz drücken. Es erscheint ein Block mit „Protocol=…“ und vielen Zahlen. Die Zahlen sind die Ein- und Aus-Zeiten des Signals in Mikrosekunden.
 
@@ -139,7 +153,9 @@ Erst bauen, wenn die TSAL-LED im Kameratest geleuchtet hat und der Aufdruck am T
 7. Rot: a36 → untere Plus-Schiene.
 8. Elko 100 µF bei Spalte 27: langes Bein in die untere Plus-Schiene, kurzes Bein (Seite mit dem hellen Streifen) in die untere Minus-Schiene. **Nicht vertauschen**, ein verpolter Elko kann platzen. Er liefert Strom für die kurzen Sendeimpulse.
 
-Vor dem Anstecken alles mit dem Bild vergleichen. Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
+Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
+
+**Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 
 **Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen.
 
@@ -160,7 +176,7 @@ Damit läuft die Fernbedienung ohne PC. Das Programm bleibt im Nano gespeichert.
 3. Rotes Kabel vom Batterieclip (+) → b17.
 4. Schwarzes Kabel vom Batterieclip (−) → untere Minus-Schiene.
 
-- Die Batterie erst ganz am Schluss an den Clip stecken. Davor die Polung mit dem Multimeter prüfen.
+- Die Batterie erst ganz am Schluss an den Clip stecken, nach Piepstest, Foto und OK. Davor die Polung mit dem Multimeter prüfen.
 - Plus kommt nur an **VIN**, niemals an den 5V-Pin oder an die Plus-Schiene.
 - Es fließen geschätzt 20 bis 25 mA, auch wenn nichts gesendet wird. Bei angenommenen 500 mAh sind das grob 20 Stunden. Der Schalter ist deshalb nötig.
 - Unter 7 V liegt die Batterie außerhalb des empfohlenen VIN-Bereichs, der Block lässt sich also nicht ganz leeren.
