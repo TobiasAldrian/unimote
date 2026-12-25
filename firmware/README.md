@@ -21,4 +21,4 @@ Getestet auf echter Hardware:
 | 01 Taster und LED | läuft (25.12.2026) | offen |
 | 02 Empfänger | läuft (25.12.2026) | offen |
 | 03 Sender | offen | offen |
-| 04 Lernen und Speichern | offen | offen |
+| 04 Lernen und Speichern | läuft (25.12.2026) | offen |
