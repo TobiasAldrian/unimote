@@ -4,9 +4,9 @@
  * Bibliothek: IRremote 4.7.1
  *
  * Verdrahtung (zusaetzlich zu Test 01 und Test 02):
- *   D9 -> 330 Ohm -> Basis PN2222
- *   Emitter PN2222 -> GND
- *   5V -> 100 Ohm -> TSAL-LED langes Bein, kurzes Bein -> Kollektor PN2222
+ *   D9 -> 330 Ohm -> Basis 2N2222A
+ *   Emitter 2N2222A -> GND
+ *   5V -> 100 Ohm -> TSAL-LED langes Bein, kurzes Bein -> Kollektor 2N2222A
  *   Elko 100 uF zwischen 5V (langes Bein) und GND (kurzes Bein)
  *
  * Bedienung: Send-Taster (D3) druecken.

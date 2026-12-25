@@ -98,9 +98,9 @@ Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunk
 
 ![Schritt 4](mega_step_4_sender.png)
 
-Erst bauen, wenn der Aufdruck am Transistor abgelesen ist (Messung 1b im Nano-Plan).
+Erst bauen, wenn der Transistor gemessen ist (Messung 1b im Nano-Plan).
 
-1. Transistor PN2222 in d29, d30 und d31 stecken, flache Seite zur unteren Kante. Damit liegt der Emitter in Spalte 29, die Basis in 30 und der Kollektor in 31.
+1. Transistor 2N2222A in d29, d30 und d31 stecken, flache Seite mit dem Aufdruck zur unteren Kante. Damit liegt der Emitter in Spalte 29, die Basis in 30 und der Kollektor in 31.
 2. Violett: Mega Pin 9 → e25.
 3. Widerstand 330 Ω: c25 → c30 (Basis).
 4. Schwarz: a29 (Emitter) → untere Minus-Schiene.
@@ -113,7 +113,7 @@ Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
 
 **Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 
-**Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen.
+**Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen. Klappt es nicht oder nur ganz nah, USB abziehen, den Transistor um 180° drehen und noch einmal testen.
 
 **Danach für mehr Reichweite:** USB abstecken und zwei weitere 100-Ω-Widerstände daneben stecken: c32 → c36 und d32 → d36. Drei gleiche Widerstände nebeneinander wirken wie einer mit einem Drittel des Wertes, also rund 33 Ω. So fließt etwa dreimal so viel Strom durch die LED.
 

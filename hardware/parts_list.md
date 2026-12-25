@@ -7,7 +7,7 @@
 | 1 | Arduino Nano V3 (ATmega328P, USB-Chip CH340) | AZ-Delivery |
 | 1 | IR-Empfänger KY-022, 38 kHz | vorhanden |
 | 1 | IR-LED der TSAL-Reihe, 940 nm (genaue Type noch offen) | 5 Stück vorhanden |
-| 1 | NPN-Transistor PN2222 | Elegoo Upgraded Electronics Fun Kit |
+| 1 | NPN-Transistor 2N2222A | Elegoo Upgraded Electronics Fun Kit |
 | 2 | Taster | Elegoo-Kit |
 | 1 | LED grün | Elegoo-Kit |
 | 2 | Widerstand 330 Ω | Elegoo-Kit |

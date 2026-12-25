@@ -28,7 +28,7 @@ Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alt
 | --- | --- |
 | Arduino Nano (ATmega328P) | Steuerung und Speicher (1024 Byte EEPROM) |
 | KY-022 | IR-Empfänger |
-| IR-LED der TSAL-Reihe (940 nm) mit Transistor PN2222 | IR-Sender |
+| IR-LED der TSAL-Reihe (940 nm) mit Transistor 2N2222A | IR-Sender |
 | 2 Taster | Learn und Send |
 | Grüne LED | Statusanzeige |
 | 9-V-Block mit Schalter | Stromversorgung |

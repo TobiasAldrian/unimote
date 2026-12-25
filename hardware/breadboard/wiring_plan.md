@@ -18,7 +18,7 @@ Bis Schritt 4 kommt der Strom über das USB-Kabel.
 | Send-Taster | D3 | D3 → Taster → GND, interner Pull-up |
 | KY-022 Signal | D4 | direkt an S |
 | Status-LED | D5 | D5 → 330 Ω → LED → GND |
-| IR-Sender | D9 | D9 → 330 Ω → Transistor PN2222, der die TSAL-LED schaltet |
+| IR-Sender | D9 | D9 → 330 Ω → Transistor 2N2222A, der die TSAL-LED schaltet |
 
 Die Pins bleiben wie ursprünglich geplant. IRremote 4.7.1 fragt den Empfänger per Timer 2 ab, daher eignet sich jeder digitale Pin. D9 kann der ATmega328P bei Bedarf auch per Hardware-PWM (Timer 1) ansteuern.
 
@@ -26,7 +26,7 @@ Die Pins bleiben wie ursprünglich geplant. IRremote 4.7.1 fragt den Empfänger 
 
 - Arduino Nano, KY-022, 2 Taster, grüne LED, Jumperkabel
 - 1 × TSAL-Infrarot-LED (statt des KY-005, mit Transistor für mehr Reichweite)
-- 1 × Transistor PN2222 aus dem Elegoo-Kit
+- 1 × Transistor 2N2222A aus dem Elegoo-Kit
 - 2 × 330 Ω (orange-orange-schwarz-schwarz-braun): grüne LED und Transistor
 - 3 × 100 Ω (braun-schwarz-schwarz-schwarz-braun): IR-LED
 - 1 × Elko 100 µF aus dem Elegoo-Kit
@@ -56,12 +56,17 @@ Eine LED lässt Strom nur in eine Richtung durch. Das Multimeter schickt einen w
 
 Man sieht dabei kein Leuchten, denn Infrarot ist unsichtbar. Bleibt es in beide Richtungen bei „OL“, sagt das allein noch nicht, dass die LED kaputt ist. Dann entscheidet der Kameratest: Die LED leuchtet über einen Widerstand, und die Handykamera macht das Infrarotlicht sichtbar.
 
-### Messung 1b: Anschlüsse am Transistor PN2222
+### Messung 1b: Anschlüsse am Transistor 2N2222A
 
 Der Transistor ist ein elektronischer Schalter. Der Nano gibt ihm nur einen kleinen Strom, und der Transistor schaltet damit den großen Strom für die IR-LED. Er hat drei Beine: Emitter (E), Basis (B) und Kollektor (C).
 
-1. Aufdruck lesen. Hält man ihn mit der flachen Seite zu sich und den Beinen nach unten, gilt bei „PN2222“ oder „PN2222A“ von links nach rechts: **E, B, C**. Steht „P2N2222A“ darauf, ist es umgekehrt: C, B, E. Dann bitte melden.
-2. Kontrolle im Diodentest: Rot an das mittlere Bein, Schwarz nacheinander an das linke und das rechte. Beide Male sollen etwa 0,6 bis 0,8 V erscheinen.
+1. Den Transistor so halten, dass man den Aufdruck auf der flachen Seite lesen kann, Beine nach unten.
+2. Diodentest: Rot fest auf das mittlere Bein, Schwarz nacheinander auf das linke und das rechte. Beide Werte sollen bei etwa 0,6 bis 0,8 V liegen.
+3. Der etwas höhere Wert zeigt den Emitter. Der Unterschied beträgt oft nur wenige Millivolt, also alle Stellen ablesen.
+
+Gemessen am Transistor mit dem Aufdruck „2N 2222A -1726“: links 0,660 V, rechts 0,658 V. Der Emitter liegt also links, die Reihenfolge ist **E, B, C**, und so ist Schritt 4 gezeichnet. Weil der Unterschied so klein ist, bestätigt es erst der Sendetest.
+
+Der Name allein reicht nicht: „PN2222A“ hat die Reihenfolge E, B, C, „P2N2222A“ hat C, B, E. Ist bei einem anderen Transistor der rechte Wert höher, kommt er in Schritt 4 um 180° gedreht in dieselben Löcher.
 
 ### Messung 2: Kurzschluss-Test am KY-022 (Empfänger)
 
@@ -142,9 +147,9 @@ Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunk
 
 ![Schritt 4](step_4_sender.png)
 
-Erst bauen, wenn die TSAL-LED im Kameratest geleuchtet hat und der Aufdruck am Transistor abgelesen ist (Messung 1b). Vorher alles vom Kameratest wieder herausnehmen, denn dieser Schritt nutzt dieselbe Stelle.
+Erst bauen, wenn die TSAL-LED im Kameratest geleuchtet hat und der Transistor gemessen ist (Messung 1b). Vorher alles vom Kameratest wieder herausnehmen, denn dieser Schritt nutzt dieselbe Stelle.
 
-1. Transistor PN2222 in d29, d30 und d31 stecken, flache Seite zur unteren Kante. Damit liegt der Emitter in Spalte 29, die Basis in 30 und der Kollektor in 31.
+1. Transistor 2N2222A in d29, d30 und d31 stecken, flache Seite mit dem Aufdruck zur unteren Kante. Damit liegt der Emitter in Spalte 29, die Basis in 30 und der Kollektor in 31.
 2. Violett: i4 (Pin D9) → e25.
 3. Widerstand 330 Ω: c25 → c30 (Basis).
 4. Schwarz: a29 (Emitter) → untere Minus-Schiene.
@@ -157,7 +162,7 @@ Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
 
 **Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 
-**Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen.
+**Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen. Klappt es nicht oder nur ganz nah, USB abziehen, den Transistor um 180° drehen und noch einmal testen.
 
 **Danach für mehr Reichweite:** USB abstecken und zwei weitere 100-Ω-Widerstände daneben stecken: c32 → c36 und d32 → d36. Drei gleiche Widerstände nebeneinander wirken wie einer mit einem Drittel des Wertes, also rund 33 Ω. So fließt etwa dreimal so viel Strom durch die LED.
 
@@ -200,7 +205,7 @@ IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Di
 |---|---|---|
 | KY-022 | 3,3 bis 5 V, 0,4 bis 1,5 mA, 38 kHz | [Joy-IT](https://sensorkit.joy-it.net/en/sensors/ky-022) |
 | TSAL-LED (TSAL6100, 6200 und 6400 sind elektrisch gleich) | 940 nm, 100 mA Dauerstrom, 200 mA Pulsstrom, etwa 1,35 V bei 100 mA | [Vishay TSAL6200](https://electro-tech-online.com/custompdfs/2010/12/tsal6200.pdf) |
-| PN2222 | höchstens 600 mA, Beine E-B-C | [onsemi](https://www.onsemi.com/pdf/datasheet/pn2222t-d.pdf) |
+| PN2222 (Vergleichstyp zum 2N2222A) | höchstens 600 mA | [onsemi](https://www.onsemi.com/pdf/datasheet/pn2222t-d.pdf) |
 | Nano V3 (AZ-Delivery) | VIN 7 bis 12 V, 20 mA pro Pin | Anleitung von AZ-Delivery |
 
 - **IR-LED mit 1 × 100 Ω:** (5 V − 1,3 V − 0,2 V) / 100 Ω ≈ 35 mA.
