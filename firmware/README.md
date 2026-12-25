@@ -1,6 +1,6 @@
 # Firmware
 
-Hier liegen die Arduino-Sketches für Unimote. Die Testprogramme liefen bisher nur in der Simulation und sind auf echter Hardware noch nicht getestet.
+Hier liegen die Arduino-Sketches für Unimote.
 
 | Ordner | Inhalt |
 | --- | --- |
@@ -11,3 +11,14 @@ Hier liegen die Arduino-Sketches für Unimote. Die Testprogramme liefen bisher n
 | [`tests/test_04_learn_store/`](tests/test_04_learn_store/) | Signal lernen und im EEPROM speichern |
 
 Die Arduino IDE verlangt, dass ein Sketch im gleichnamigen Ordner liegt, zum Beispiel `unimote/unimote.ino`. Ab Test 02 wird die Bibliothek IRremote 4.7.1 gebraucht, sie lässt sich über den Library Manager installieren.
+
+## Teststand
+
+Getestet auf echter Hardware:
+
+| Test | Arduino Mega 2560 | Arduino Nano |
+| --- | --- | --- |
+| 01 Taster und LED | läuft (25.12.2026) | offen |
+| 02 Empfänger | offen | offen |
+| 03 Sender | offen | offen |
+| 04 Lernen und Speichern | offen | offen |
