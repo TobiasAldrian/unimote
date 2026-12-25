@@ -19,6 +19,6 @@ Getestet auf echter Hardware:
 | Test | Arduino Mega 2560 | Arduino Nano |
 | --- | --- | --- |
 | 01 Taster und LED | läuft (25.12.2026) | offen |
-| 02 Empfänger | offen | offen |
+| 02 Empfänger | läuft (25.12.2026) | offen |
 | 03 Sender | offen | offen |
 | 04 Lernen und Speichern | offen | offen |

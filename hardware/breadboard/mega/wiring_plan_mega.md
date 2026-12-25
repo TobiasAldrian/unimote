@@ -131,5 +131,5 @@ Der ganze Aufbau nach Schritt 4 auf einen Blick:
 
 ## Geprüft
 
-- Alle Testprogramme und der Entwurf des Hauptprogramms kompilieren für den Mega (ATmega2560). Der Entwurf des Hauptprogramms lief auch in der Simulation richtig. Auf einem echten Mega läuft bisher Test 01, die übrigen Tests stehen noch aus.
+- Alle Testprogramme und der Entwurf des Hauptprogramms kompilieren für den Mega (ATmega2560). Der Entwurf des Hauptprogramms lief auch in der Simulation richtig. Auf einem echten Mega laufen bisher Test 01 und 02, die übrigen Tests stehen noch aus.
 - Lage der 5V- und GND-Buchsen: [Pinbelegung Arduino Mega 2560 Rev3](https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/Pinout-Mega2560rev3_latest.pdf). Ein Nachbau kann anders aussehen, daher zählt der Aufdruck.
