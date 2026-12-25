@@ -2,7 +2,7 @@
 
 Unimote ist eine selbstgebaute IR-Lernfernbedienung mit Arduino Nano. Sie soll den Code einer beliebigen kompatiblen Infrarot-Fernbedienung lernen, dauerhaft speichern und auf Knopfdruck wieder senden.
 
-> **Status: in Entwicklung.** Der Prototyp entsteht gerade am Breadboard. Es gibt noch keine getestete Firmware und keinen fertigen Schaltplan.
+> **Status: in Entwicklung.** Der Prototyp entsteht gerade am Breadboard. Anschlussplan und Testprogramme liegen bereit. Die Programme liefen bisher nur in der Simulation und sind auf echter Hardware noch nicht getestet. Das Hauptprogramm folgt.
 
 ## Geplante Funktionen
 
@@ -28,12 +28,12 @@ Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alt
 | --- | --- |
 | Arduino Nano (ATmega328P) | Steuerung und Speicher (1024 Byte EEPROM) |
 | KY-022 | IR-Empfänger |
-| KY-005 | IR-Sender |
+| IR-LED der TSAL-Reihe (940 nm) mit Transistor PN2222 | IR-Sender |
 | 2 Taster | Learn und Send |
 | Grüne LED | Statusanzeige |
 | 9-V-Block mit Schalter | Stromversorgung |
 
-Die Pinbelegung und der Anschlussplan folgen, sobald der Aufbau am Breadboard geprüft ist.
+Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Beides kann sich bis zum Ende der Tests noch ändern.
 
 ## Software
 

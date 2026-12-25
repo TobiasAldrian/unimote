@@ -1,6 +1,7 @@
 # Hardware
 
-| Ordner | Inhalt |
+| Ordner oder Datei | Inhalt |
 | --- | --- |
-| `breadboard/` | Anschlussplan für den Prototyp (folgt) |
+| [`parts_list.md`](parts_list.md) | Teileliste |
+| [`breadboard/`](breadboard/wiring_plan.md) | Anschlussplan für den Prototyp |
 | `perfboard/` | Aufbau auf der Lochrasterplatine (folgt) |
