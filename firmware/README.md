@@ -22,13 +22,18 @@ Getestet auf echter Hardware:
 | 02 Empfänger | läuft (25.12.2026) | offen |
 | 03 Sender | läuft (25.12.2026) | offen |
 | 04 Lernen und Speichern | läuft (25.12.2026) | offen |
-| Hauptprogramm `unimote` | offen, nur simuliert | offen, nur simuliert |
+| Hauptprogramm `unimote`, erste Fassung | lernt und sendet (25.12.2026) | offen, nur simuliert |
+| Hauptprogramm `unimote`, mit Schutz gegen Störsignale (aktuell) | offen, nur simuliert | offen, nur simuliert |
 
 Im Sendetest kam der gesendete NEC-Code (Adresse 0x7F00, Kommando 0x0A) am KY-022 genau so wieder an.
 
-Das Hauptprogramm kompiliert für beide Boards und bestand in der Simulation alle geprüften Abläufe: NEC-Signal, dreifach gesendetes Sony-Signal, Zeitablauf, Störung, zu langes Signal und Neustart.
+Die Reichweite lag bei etwa 2 bis 3 m, mit einem 100-Ω-Widerstand und passendem Winkel.
+
+**Bekanntes Problem:** Eine der ausprobierten Fernbedienungen wird nicht erkannt. Der Grund ist noch offen.
+
+Das aktuelle Hauptprogramm kompiliert für beide Boards:
 
 | Board | Flash | RAM |
 | --- | --- | --- |
-| Arduino Nano | 5046 Byte | 1315 Byte |
-| Arduino Mega 2560 | 5860 Byte | 1315 Byte |
+| Arduino Nano | 5492 Byte | 1315 Byte |
+| Arduino Mega 2560 | 6304 Byte | 1315 Byte |

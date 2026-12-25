@@ -131,5 +131,5 @@ Der ganze Aufbau nach Schritt 4 auf einen Blick:
 
 ## Geprüft
 
-- Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm lief bisher nur in der Simulation, der Test an einem echten Gerät steht noch aus.
+- Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm hat dort ein echtes Signal gelernt und gesendet, Reichweite etwa 2 bis 3 m mit einem 100-Ω-Widerstand bei passendem Winkel. Der später ergänzte Schutz gegen Störsignale lief bisher nur in der Simulation.
 - Lage der 5V- und GND-Buchsen: [Pinbelegung Arduino Mega 2560 Rev3](https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/Pinout-Mega2560rev3_latest.pdf). Ein Nachbau kann anders aussehen, daher zählt der Aufdruck.

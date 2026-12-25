@@ -35,6 +35,7 @@ const unsigned long ENTPRELLZEIT_MS = 30;
 const unsigned long LERNZEIT_MS = 10000;      // so lange wartet Learn auf ein Signal
 const unsigned long WIEDERHOLFENSTER_MS = 300; // Suche nach einem gleichen zweiten Signal
 const uint16_t MIN_ZEITWERTE = 11;            // kuerzere Signale sind Stoerungen
+const uint8_t MAX_ZEITARTEN = 5;              // siehe istStoerung()
 const uint8_t TRAEGER_KHZ = 38;               // der KY-022 kann die Frequenz nicht messen
 
 // ---------------------------------------------------------------- Speicherformat
@@ -210,10 +211,48 @@ bool istGleichesSignal() {
   return true;
 }
 
+// Zaehlt, wie viele deutlich verschiedene Zeiten in einem Signal vorkommen.
+// start = 1 prueft die "Licht an"-Zeiten, start = 2 die Pausen dazwischen.
+// Bei mehr als MAX_ZEITARTEN wird abgebrochen.
+uint8_t zaehleZeitarten(uint16_t anzahl, uint8_t start) {
+  uint8_t arten[MAX_ZEITARTEN];
+  uint8_t gefunden = 0;
+  for (uint16_t i = start; i <= anzahl; i += 2) {
+    int wert = IrReceiver.irparams.rawbuf[i];
+    bool bekannt = false;
+    for (uint8_t j = 0; j < gefunden && !bekannt; j++) {
+      bekannt = abs(wert - arten[j]) <= 3 + arten[j] / 8;
+    }
+    if (!bekannt) {
+      if (gefunden == MAX_ZEITARTEN) {
+        return MAX_ZEITARTEN + 1;
+      }
+      arten[gefunden++] = wert;
+    }
+  }
+  return gefunden;
+}
+
+// Eine Fernbedienung benutzt nur wenige verschiedene Zeiten, zum Beispiel eine
+// fuer 0 und eine fuer 1. Stoerungen sind entweder zufaellig (Wackelkontakt)
+// oder ganz gleichmaessig (Lampen, Handysensoren) und enthalten dann keinen Code.
+bool istStoerung(uint16_t anzahl) {
+  if (anzahl < MIN_ZEITWERTE) {
+    return true;
+  }
+  uint8_t erlaubtePausen = min(2 + anzahl / 12, (uint16_t)MAX_ZEITARTEN);
+  uint8_t signale = zaehleZeitarten(anzahl, 1);
+  uint8_t pausen = zaehleZeitarten(anzahl, 2);
+  bool zufaellig = signale > 4 || pausen > erlaubtePausen;
+  bool gleichmaessig = signale == 1 && pausen == 1;
+  return zufaellig || gleichmaessig;
+}
+
 Lernergebnis lerneSignal() {
   uint8_t neueLaufnummer = (aktiverPlatz == KEIN_PLATZ) ? 0 : kopf.laufnummer + 1;
   unsigned long start = millis();
   bool empfangen = false;
+  bool stoerungGemeldet = false;
 
   starteEmpfang();
   while (!empfangen) {
@@ -224,13 +263,17 @@ Lernergebnis lerneSignal() {
     if (!IrReceiver.available()) {
       continue;                               // noch kein vollstaendiges Signal
     }
-    if (IrReceiver.irparams.OverflowFlag) {
-      IrReceiver.stop();
-      return SIGNAL_ZU_LANG;
-    }
     // rawlen zaehlt einen leeren Eintrag am Anfang mit, daher -1.
     uint16_t anzahl = IrReceiver.decodedIRData.rawlen - 1;
-    if (anzahl >= MIN_ZEITWERTE) {
+    if (istStoerung(anzahl)) {
+      if (!stoerungGemeldet) {
+        Serial.println(F("Stoerung oder unvollstaendiges Signal, warte weiter."));
+        stoerungGemeldet = true;
+      }
+    } else if (IrReceiver.irparams.OverflowFlag) {
+      IrReceiver.stop();
+      return SIGNAL_ZU_LANG;
+    } else {
       kopf.anzahl = anzahl;
       kopf.traegerKHz = TRAEGER_KHZ;
       kopf.wiederholungen = 0;
@@ -278,7 +321,8 @@ void behandleLearn() {
   Lernergebnis ergebnis = lerneSignal();
 
   if (ergebnis == GELERNT) {
-    Serial.println(F("Gelernt und gespeichert."));
+    Serial.print(F("Gelernt und gespeichert, Zeitwerte: "));
+    Serial.println(kopf.anzahl);
     meldeErfolg();
     return;
   }
@@ -314,6 +358,7 @@ void setup() {
   Serial.println(F("Unimote, IRremote " VERSION_IRREMOTE));
 
   IrReceiver.setReceivePin(PIN_IR_EMPFAENGER); // Empfang laeuft nur waehrend Learn
+  pinMode(PIN_IR_EMPFAENGER, INPUT_PULLUP);    // haelt den Pin bei losem Kabel ruhig
   IrSender.begin();                            // nutzt IR_SEND_PIN
   Serial.println(ladeCode() ? F("Gespeicherter Code gefunden.") : F("Noch kein Code gespeichert."));
 }
