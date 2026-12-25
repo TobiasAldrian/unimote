@@ -35,6 +35,8 @@ Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alt
 
 Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Beides kann sich bis zum Ende der Tests noch ändern.
 
+Der Prototyp entsteht vorerst mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md). Für das fertige Gerät ist weiterhin ein Nano geplant, weil der Mega zu groß ist.
+
 ## Software
 
 - [Arduino IDE](https://www.arduino.cc/en/software)
