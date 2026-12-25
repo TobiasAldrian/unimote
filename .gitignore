@@ -1,0 +1,19 @@
+# Arduino build output
+build/
+*.hex
+*.elf
+*.eep
+
+# Local settings
+.vscode/
+.env
+arduino_secrets.h
+
+# Autodesk Inventor backups and lock files
+OldVersions/
+*.lck
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
