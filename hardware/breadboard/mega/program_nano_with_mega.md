@@ -54,7 +54,7 @@ Batterie und Clip sind weg, das Kabel an Mega Pin 9 ist noch heraußen. Das ist 
 1. Mega per USB anstecken.
 2. In der Arduino IDE: Datei → Beispiele → 11.ArduinoISP → **ArduinoISP**.
 3. Board „Arduino Mega or Mega 2560“ und seinen Port wählen.
-4. Mit dem Pfeil hochladen und die Erfolgsmeldung abwarten.
+4. Den Seriellen Monitor in allen Fenstern schließen, sonst ist der Port belegt. Mit dem Pfeil hochladen und die Erfolgsmeldung abwarten.
 5. USB abziehen.
 
 ## Teil 3: Mega und Nano verbinden
@@ -88,7 +88,8 @@ Kommt unten eine Erfolgsmeldung ohne roten Fehlertext, ist das Programm im Nano,
 
 | Meldung | Bedeutung | Was tun |
 |---|---|---|
-| „not in sync“ oder „not responding“ | Der PC erreicht das Programm im Mega nicht | Port und Programmer prüfen, Teil 2 wiederholen |
+| „not in sync“ oder „not responding“ | Meist wurde der Pfeil benutzt oder kein Programmer gewählt | Programmer „Arduino as ISP“ wählen und „Mit Programmer hochladen“ benutzen. Hilft das nicht, Teil 2 wiederholen |
+| „cannot open port“, „Zugriff verweigert“ | Ein anderes Fenster benutzt den Port | Den Seriellen Monitor in allen Fenstern der Arduino IDE schließen |
 | „Device signature = 0x000000“ oder „0xffffff“ | Der Nano antwortet nicht | USB abziehen, die Kabel 2 bis 7 prüfen |
 | Andere Signatur als 0x1e950f | Anderer Chip als erwartet | Meldung kopieren und schicken |
 
@@ -108,4 +109,4 @@ Danach geht es im [Nano-Plan](../wiring_plan.md) weiter, Abschnitt „Umzug vom 
 - Pins am Mega (50, 51, 52 und 10) und am Nano (11, 12, 13): [Arduino-Hilfeseite](https://support.arduino.cc/hc/en-us/articles/4841602539164-Burn-the-bootloader-on-UNO-Mega-and-classic-Nano-using-another-Arduino). Ein Kondensator am Reset ist laut dieser Seite beim Mega 2560 Rev3 nicht nötig.
 - Pin 7, 8 und 9 als Anzeige-Ausgänge: [Quelltext von ArduinoISP](https://github.com/arduino/arduino-examples/blob/main/examples/11.ArduinoISP/ArduinoISP/ArduinoISP.ino). Er kompiliert für den Mega.
 - `unimote.ino` kompiliert für den Nano (5492 von 30720 Byte).
-- Teil 1 ist auf echter Hardware bestanden (26.12.2026): Der alte Nano liefert mit 9 V an VIN 5 V am 5V-Pin und wird nicht warm. Teil 2 bis 4 sind noch nicht getestet.
+- Teil 1 ist auf echter Hardware bestanden (26.12.2026): Der alte Nano liefert mit 9 V an VIN 5 V am 5V-Pin und wird nicht warm. Teil 2 bis 4 sind am selben Tag ebenfalls gelungen: `unimote.ino` ließ sich über den Mega auf den Nano laden. Lernen und Senden mit dem Nano sind noch nicht getestet.
