@@ -1,10 +1,10 @@
 # Unimote
 
-Unimote ist eine selbstgebaute IR-Lernfernbedienung mit Arduino Nano. Sie soll den Code einer beliebigen kompatiblen Infrarot-Fernbedienung lernen, dauerhaft speichern und auf Knopfdruck wieder senden.
+Unimote ist eine selbstgebaute IR-Lernfernbedienung mit Arduino Nano. Sie lernt den Code einer kompatiblen Infrarot-Fernbedienung, speichert ihn dauerhaft und sendet ihn auf Knopfdruck wieder.
 
-> **Status: in Entwicklung.** Der Prototyp entsteht gerade am Breadboard. Auf einem echten Arduino Mega ist der Gesamttest bestanden: Unimote lernt echte Fernbedienungen und sendet ihre Codes, mit höchstens 5 m Reichweite. Der Schutz gegen Störsignale ist simuliert, auf echter Hardware aber noch nicht bestätigt. Auf einen Arduino Nano ließ sich das Hauptprogramm laden, Lernen und Senden sind dort noch nicht getestet. Einzelheiten stehen im [Teststand](firmware/README.md#teststand).
+> **Status: Der Prototyp am Breadboard funktioniert.** Mit Arduino Nano und 9-V-Block lernt Unimote echte Fernbedienungen, sendet ihre Codes und behält den Code auch ohne Batterie. Mit demselben Sender wurden an einem Arduino Mega höchstens 5 m Reichweite gemessen, am Nano noch nicht. Als Nächstes folgt der Aufbau auf der Lochrasterplatine. Einzelheiten stehen im [Teststand](firmware/README.md#teststand).
 
-## Geplante Funktionen
+## Funktionen
 
 - Einen IR-Code als RAW-Daten lernen, also ohne sich auf ein bestimmtes Protokoll festzulegen
 - Den Code im EEPROM speichern, damit er auch nach dem Ausschalten erhalten bleibt
@@ -13,7 +13,7 @@ Unimote ist eine selbstgebaute IR-Lernfernbedienung mit Arduino Nano. Sie soll d
 
 Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alten.
 
-### Geplante Bedienung
+### Bedienung
 
 | Aktion | Verhalten |
 | --- | --- |
@@ -31,11 +31,9 @@ Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alt
 | IR-LED TSAL4400 (3 mm, 940 nm) mit Transistor 2N2222A | IR-Sender |
 | 2 Taster | Learn und Send |
 | Grüne LED | Statusanzeige |
-| 9-V-Block mit Schalter | Stromversorgung |
+| 9-V-Block | Stromversorgung |
 
-Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Mit einem Nano ist der Aufbau noch nicht getestet, er kann sich also noch ändern.
-
-Getestet ist dieselbe Schaltung bisher mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md). Für das fertige Gerät ist ein Nano geplant, weil der Mega zu groß ist.
+Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Dieselbe Schaltung läuft auch mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md).
 
 ## Software
 
@@ -53,7 +51,7 @@ Getestet ist dieselbe Schaltung bisher mit einem Arduino Mega, dafür gibt es ei
 
 ## Fahrplan
 
-- [ ] Prototyp am Breadboard
+- [x] Prototyp am Breadboard
 - [ ] Kompakter Aufbau auf Lochrasterplatine
 - [ ] 3D-gedrucktes Gehäuse
 - [ ] Anleitung, Schaltplan und Fotos

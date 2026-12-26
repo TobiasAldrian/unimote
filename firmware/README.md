@@ -24,12 +24,14 @@ Getestet auf echter Hardware:
 | 03 Sender | läuft (25.12.2026) | offen |
 | 04 Lernen und Speichern | läuft (25.12.2026) | offen |
 | Hauptprogramm `unimote`, mit KY-022 | lernt und sendet (25.12.2026) | offen, nur simuliert |
-| Hauptprogramm `unimote`, mit TSOP38238 | lernt und sendet (26.12.2026) | offen, nur simuliert |
-| Schutz gegen Störsignale im Hauptprogramm | simuliert, noch nicht bestätigt | offen, nur simuliert |
+| Hauptprogramm `unimote`, mit TSOP38238 | lernt und sendet (26.12.2026) | lernt, speichert und sendet am 9-V-Block (26.12.2026) |
+| Wirkung des Schutzes gegen Störsignale | nur simuliert | nur simuliert |
 
 Im Sendetest kam der gesendete NEC-Code (Adresse 0x7F00, Kommando 0x0A) am KY-022 genau so wieder an.
 
-Gemessene Reichweite mit der TSAL4400 und dem KY-022 auf dem Mega, bei passendem Winkel:
+Auf dem Nano läuft die aktuelle Fassung mit Störschutz. Beim Lernen sollte kein Handy in der Nähe liegen, denn manche Handys senden selbst Infrarot und stören.
+
+Gemessene Reichweite mit der TSAL4400 und dem KY-022 auf dem Mega, bei passendem Winkel. Am Nano ist sie noch nicht gemessen:
 
 | Vorwiderstand der IR-LED | Reichweite |
 | --- | --- |
@@ -40,7 +42,7 @@ Der TSOP38238 als Ersatz für den KY-022 hat im Test 02 ein Sony-Signal (12 Bit,
 
 **Bekannt:** Eine der ausprobierten Fernbedienungen wurde mit dem KY-022 nicht erkannt. Mit dem TSOP38238 funktioniert sie. Der Grund ist nicht geklärt.
 
-Einen Nano ohne funktionierenden USB-Anschluss kann man [über einen Mega programmieren](../hardware/breadboard/mega/program_nano_with_mega.md). Das hat auf echter Hardware geklappt (26.12.2026), das Hauptprogramm ist auf dem Nano. Lernen und Senden mit dem Nano sind noch nicht getestet.
+Einen Nano ohne funktionierenden USB-Anschluss kann man [über einen Mega programmieren](../hardware/breadboard/mega/program_nano_with_mega.md). So kam auch das Hauptprogramm auf den getesteten Nano (26.12.2026).
 
 Das aktuelle Hauptprogramm kompiliert für beide Boards:
 

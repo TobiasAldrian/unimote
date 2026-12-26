@@ -183,7 +183,7 @@ Der ganze Aufbau nach Schritt 6:
 
 ## Geprüft
 
-- Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm hat dort ein echtes Signal gelernt und gesendet, Reichweite etwa 2 bis 3 m mit einem 100-Ω-Widerstand bei passendem Winkel. Der später ergänzte Schutz gegen Störsignale ist simuliert, auf echter Hardware aber noch nicht eigens bestätigt.
+- Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm hat dort ein echtes Signal gelernt und gesendet, Reichweite etwa 2 bis 3 m mit einem 100-Ω-Widerstand bei passendem Winkel. Die Fassung mit dem später ergänzten Schutz gegen Störsignale lernt und sendet auf einem echten Nano. Wie gut der Schutz selbst wirkt, ist nur simuliert.
 - Lage der 5V- und GND-Buchsen: [Pinbelegung Arduino Mega 2560 Rev3](https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/Pinout-Mega2560rev3_latest.pdf). Ein Nachbau kann anders aussehen, daher zählt der Aufdruck.
 - Schritt 5 ist auf dem echten Mega gemessen (26.12.2026): mit drei 100-Ω-Widerständen, zusammen 33 Ω, höchstens 5 m Reichweite. Mit einem Widerstand waren es etwa 2 bis 3 m.
 - Schritt 6 ist auf dem echten Mega aufgebaut (26.12.2026): `test_02_receiver` hat mit dem TSOP38238 ein Sony-Signal samt Wiederholung sauber empfangen (12 Bit, 25 Zeitwerte). Danach bestand der ganze Aufbau mit TSOP38238 und drei Widerständen auch den Test mit dem Hauptprogramm: Lernen und Senden funktionieren, auch mit einer Fernbedienung, die mit dem KY-022 nicht erkannt wurde.

@@ -10,7 +10,7 @@ Der Aufbau hat fünf Schritte, jeder mit eigenem Bild:
 
 Bis Schritt 4 kommt der Strom über das USB-Kabel.
 
-Die Schaltung ist dieselbe, die mit dem Arduino Mega fertig getestet ist. Steht der Aufbau mit dem Mega schon, reicht der Abschnitt „Umzug vom Mega“. Mit einem Nano ist der Aufbau noch nicht getestet.
+Die Schaltung ist dieselbe, die mit dem Arduino Mega fertig getestet ist. Steht der Aufbau mit dem Mega schon, reicht der Abschnitt „Umzug vom Mega“. Mit einem Nano und 9V-Block funktionieren Lernen und Senden ebenfalls, und der Code bleibt nach dem Abziehen der Batterie gespeichert (26.12.2026). Die Reichweite am Nano ist noch nicht gemessen.
 
 ![Fertiger Aufbau](breadboard_phase1.png)
 
@@ -211,7 +211,7 @@ Vorher die Polung prüfen (Piepstest ohne Batterie): Das rote Kabel gehört zum 
 - Zum Ausschalten die Batterie abziehen. Ein Schalter ist erst für die Platine vorgesehen.
 - Nicht gleichzeitig USB anstecken.
 
-**Test:** Learn drücken, dann eine Taste der Fernbedienung. Nach 3-mal Blinken auf das Gerät zielen und Send drücken. Danach die Batterie kurz abziehen, wieder anstecken und noch einmal Send drücken. Der Code muss noch da sein.
+**Test:** Learn drücken, dann eine Taste der Fernbedienung. Dabei kein Handy in die Nähe legen, manche Handys senden selbst Infrarot und stören das Lernen. Nach 3-mal Blinken auf das Gerät zielen und Send drücken. Danach die Batterie kurz abziehen, wieder anstecken und noch einmal Send drücken. Der Code muss noch da sein.
 
 - Es fließen geschätzt 20 bis 25 mA, auch wenn nichts gesendet wird. Bei angenommenen 500 mAh sind das grob 20 Stunden Laufzeit, dauernd angesteckt wäre die Batterie also in etwa einem Tag leer. Ein Akku hat meist weniger Kapazität.
 - Unter 7 V liegt die Batterie außerhalb des empfohlenen VIN-Bereichs, der Block lässt sich also nicht ganz leeren.
