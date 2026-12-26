@@ -14,7 +14,7 @@ Drei Regeln für den ganzen Ablauf:
 
 Der Mega ist dabei nicht am USB. Der Aufbau auf dem Breadboard bleibt stecken, bis auf zwei Kabel:
 
-- Violettes Kabel (Mega Pin 9 → e25) ganz herausnehmen.
+- Das Kabel von Mega Pin 9 nach e25 ganz herausnehmen. In den Bildern ist es violett, die Farbe kann anders sein.
 - Rotes Kabel vom Mega 5V: Es soll nicht über den Nano laufen. In der unteren Plus-Schiene nach Spalte 17 stecken.
 
 **Aufbauen:**
@@ -49,7 +49,7 @@ Passt alles, funktioniert die Stromversorgung. Ob auch der Chip in Ordnung ist, 
 
 ## Teil 2: Mega zum Programmiergerät machen
 
-Batterie und Clip sind weg, das violette Kabel ist noch heraußen. Das ist wichtig: Das Programm in diesem Teil steuert Pin 9 selbst an, und die Infrarot-LED würde sonst dauernd mit hohem Strom leuchten.
+Batterie und Clip sind weg, das Kabel an Mega Pin 9 ist noch heraußen. Das ist wichtig: Das Programm in diesem Teil steuert Pin 9 selbst an, und die Infrarot-LED würde sonst dauernd mit hohem Strom leuchten.
 
 1. Mega per USB anstecken.
 2. In der Arduino IDE: Datei → Beispiele → 11.ArduinoISP → **ArduinoISP**.
@@ -101,11 +101,11 @@ Danach geht es im [Nano-Plan](../wiring_plan.md) weiter, Abschnitt „Umzug vom 
 - Diese Art des Hochladens löscht den ganzen Chip, auch einen gelernten Code. Nach dem Umzug also zuerst Learn drücken.
 - Auch das kleine Startprogramm für USB (Bootloader) wird gelöscht. Für das fertige Gerät ist es nicht nötig. Spätere Änderungen laufen wieder über den Mega.
 - Der Nano sollte im Gerät herausnehmbar sein, damit das geht.
-- Soll der Mega wieder selbst als Unimote laufen, `unimote.ino` mit Board „Arduino Mega or Mega 2560“ ganz normal mit dem Pfeil hochladen, die Kabel 1 bis 7 entfernen und Violett wieder einstecken.
+- Soll der Mega wieder selbst als Unimote laufen, `unimote.ino` mit Board „Arduino Mega or Mega 2560“ ganz normal mit dem Pfeil hochladen, die Kabel 1 bis 7 entfernen und das Kabel an Mega Pin 9 wieder einstecken.
 
 ## Geprüft
 
 - Pins am Mega (50, 51, 52 und 10) und am Nano (11, 12, 13): [Arduino-Hilfeseite](https://support.arduino.cc/hc/en-us/articles/4841602539164-Burn-the-bootloader-on-UNO-Mega-and-classic-Nano-using-another-Arduino). Ein Kondensator am Reset ist laut dieser Seite beim Mega 2560 Rev3 nicht nötig.
 - Pin 7, 8 und 9 als Anzeige-Ausgänge: [Quelltext von ArduinoISP](https://github.com/arduino/arduino-examples/blob/main/examples/11.ArduinoISP/ArduinoISP/ArduinoISP.ino). Er kompiliert für den Mega.
 - `unimote.ino` kompiliert für den Nano (5492 von 30720 Byte).
-- Auf echter Hardware ist dieser Ablauf noch nicht getestet.
+- Teil 1 ist auf echter Hardware bestanden (26.12.2026): Der alte Nano liefert mit 9 V an VIN 5 V am 5V-Pin und wird nicht warm. Teil 2 bis 4 sind noch nicht getestet.
