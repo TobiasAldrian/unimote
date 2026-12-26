@@ -50,3 +50,10 @@ Der TSOP38238 als Ersatz für den KY-022 hat im Test 02 ein Sony-Signal (12 Bit,
 **Bekannt:** Eine der ausprobierten Fernbedienungen wurde mit dem KY-022 nicht erkannt. Mit dem TSOP38238 funktioniert sie. Der Grund ist nicht geklärt.
 
 Einen Nano ohne funktionierenden USB-Anschluss kann man [über einen Mega programmieren](../hardware/breadboard/mega/program_nano_with_mega.md). So kam auch das Hauptprogramm auf den getesteten Nano (26.12.2026).
+
+Speicherbedarf des aktuellen Hauptprogramms:
+
+| Board | Flash | RAM |
+| --- | --- | --- |
+| Arduino Nano | 6126 Byte (19 %) | 1309 Byte (63 %) |
+| Arduino Mega 2560 | rund 6,9 kB (2 %) | 1309 Byte (15 %) |
