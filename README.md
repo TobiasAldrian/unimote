@@ -33,7 +33,7 @@ Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alt
 | Grüne LED | Statusanzeige |
 | 9-V-Block | Stromversorgung |
 
-Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Dieselbe Schaltung läuft auch mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md).
+Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Der [Lochrasterplan](hardware/perfboard/perfboard_plan.md) beschreibt den kompakten Aufbau. Dieselbe Schaltung läuft auch mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md).
 
 ## Software
 
