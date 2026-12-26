@@ -19,7 +19,7 @@
 
 | Teil | Möglicher Einsatz |
 |---|---|
-| IR-Empfänger TSOP38238, 38 kHz, 2,5 bis 5,5 V | kompakter Ersatz für den KY-022 auf der Lochrasterplatine |
+| IR-Empfänger TSOP38238, 38 kHz, 2,5 bis 5,5 V | kompakter Ersatz für den KY-022, braucht dazu 1 × 100 Ω und 1 × Elko 10 µF (beides im Elegoo-Kit) |
 | Schiebeschalter | Ein/Aus im Batteriebetrieb (Schritt 5) |
 | 9V-Block mit Batterieclip | Strom ohne PC (Schritt 5), Clip noch nicht bestätigt |
 | Batteriehalter 3 × AAA mit Schalter | Alternative zum 9V-Block |

@@ -164,7 +164,7 @@ Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
 
 **Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen. Klappt es nicht oder nur ganz nah, USB abziehen, den Transistor um 180° drehen und noch einmal testen.
 
-**Danach für mehr Reichweite:** USB abstecken und zwei weitere 100-Ω-Widerstände daneben stecken: c32 → c36 und d32 → d36. Drei gleiche Widerstände nebeneinander wirken wie einer mit einem Drittel des Wertes, also rund 33 Ω. So fließt etwa dreimal so viel Strom durch die LED.
+**Danach für mehr Reichweite:** USB abstecken und zwei weitere 100-Ω-Widerstände daneben stecken: d32 → d36 und e32 → e36. Drei gleiche Widerstände nebeneinander wirken wie einer mit einem Drittel des Wertes, also rund 33 Ω. So fließt etwa dreimal so viel Strom durch die LED.
 
 Der ganze Aufbau nach Schritt 4 auf einen Blick:
 
@@ -217,3 +217,11 @@ IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Di
 ## Reichweite
 
 Ziel ist normale Zimmerdistanz. Gemessen wird am fertigen Aufbau, erst mit einem und dann mit drei 100-Ω-Widerständen. Die TSAL-LED strahlt gebündelt nach vorne, daher beim Test auf das Gerät zielen.
+
+Welche TSAL-Type verbaut ist, bestimmt den Winkel. Werte bei 100 mA laut Vishay:
+
+| Type | Winkel | Lichtstärke nach vorne, typisch |
+|---|---|---|
+| [TSAL6100](https://wwwlegacy.vishay.com/docs/81009/tsal6100.pdf) | ±10° | 170 mW/sr |
+| [TSAL6200](https://electro-tech-online.com/custompdfs/2010/12/tsal6200.pdf) | ±17° | 60 mW/sr |
+| [TSAL6400](https://www.vishay.com/docs/81011/tsal6400.pdf) | ±25° | 50 mW/sr |

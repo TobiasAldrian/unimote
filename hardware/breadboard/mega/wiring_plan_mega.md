@@ -2,12 +2,14 @@
 
 Dieser Plan ist der Ersatz, solange kein funktionierender Nano da ist. Für das fertige Gerät braucht es wieder einen Nano, denn der Mega ist zu groß.
 
-Der Aufbau hat vier Schritte, jeder mit eigenem Bild:
+Der Aufbau hat sechs Schritte, jeder mit eigenem Bild:
 
 1. Mega und Strom
 2. Taster und grüne LED
 3. Empfänger KY-022
 4. Sender mit TSAL-LED
+5. Mehr Reichweite mit drei Widerständen
+6. Empfänger TSOP38238 statt KY-022 (wahlweise)
 
 Der Strom kommt nur über das USB-Kabel. Die 9V-Batterie kommt erst mit dem neuen Nano dazu.
 
@@ -115,11 +117,58 @@ Die IR-LED nie ohne den 100-Ω-Widerstand an 5V anschließen.
 
 **Test:** `test_03_sender` hochladen und den Seriellen Monitor öffnen. Ein Blatt weißes Papier etwa 10 cm vor LED und Empfänger halten, damit das Infrarotlicht zurückgeworfen wird. Send drücken. Es soll „OK: KY-022 hat genau diesen Code empfangen.“ erscheinen. Klappt es nicht oder nur ganz nah, USB abziehen, den Transistor um 180° drehen und noch einmal testen.
 
-**Danach für mehr Reichweite:** USB abstecken und zwei weitere 100-Ω-Widerstände daneben stecken: c32 → c36 und d32 → d36. Drei gleiche Widerstände nebeneinander wirken wie einer mit einem Drittel des Wertes, also rund 33 Ω. So fließt etwa dreimal so viel Strom durch die LED.
-
 Der ganze Aufbau nach Schritt 4 auf einen Blick:
 
 ![Fertiger Aufbau nach Schritt 4](mega_complete.png)
+
+### Schritt 5: Mehr Reichweite mit drei Widerständen
+
+![Schritt 5](mega_step_5_range.png)
+
+1. Zweiter Widerstand 100 Ω: d32 → d36.
+2. Dritter Widerstand 100 Ω: e32 → e36.
+
+Der erste Widerstand bleibt, wo er ist. In Reihe b oder c ist er gleich gut. Das Bein in d32 darf das Transistorbein in d31 nicht berühren.
+
+Drei gleiche Widerstände nebeneinander wirken wie einer mit rund 33 Ω. Der Strom durch die LED steigt von etwa 35 auf 100 mA. Das ergibt rechnerisch die 1,7-fache Reichweite. Mehr als drei nicht einsetzen: Bliebe Pin 9 durch einen Fehler dauernd an, wäre die LED sonst überlastet.
+
+**Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
+
+**Reichweite messen:** LED genau auf das Gerät richten und Send 5-mal drücken. Der größte Abstand, bei dem es 5 von 5 Mal klappt, zählt. Danach in halber Entfernung zur Seite drehen und merken, ab welchem Winkel es nicht mehr geht.
+
+Bringen die zwei Widerstände nichts, USB abziehen, den Transistor um 180° drehen und noch einmal messen.
+
+### Schritt 6: Empfänger TSOP38238 statt KY-022
+
+![Schritt 6](mega_step_6_tsop.png)
+
+Der Tausch macht das Gerät kleiner. Die Reichweite beim Senden ändert er nicht, denn der Empfänger wird nur zum Lernen gebraucht.
+
+**Achtung:** Beim TSOP38238 sind Plus und Minus anders angeordnet als am KY-022. Ohne die Kabel umzustecken wäre er verpolt und könnte kaputtgehen.
+
+| Loch | KY-022 | TSOP38238, runde Seite zu dir, Beine nach unten |
+|---|---|---|
+| a20 | S | links: OUT |
+| a21 | + | Mitte: GND (Minus) |
+| a22 | − | rechts: VS (Plus) |
+
+USB abziehen, KY-022 herausnehmen, dann:
+
+1. Rot: das Ende in b21 nach b26 umstecken. Das andere Ende bleibt in der unteren Plus-Schiene.
+2. Schwarz: das Ende in c22 nach b21 umstecken. Das andere Ende bleibt in der unteren Minus-Schiene.
+3. Widerstand 100 Ω: d22 → d26.
+4. Elko 10 µF: langes Bein in c22, kurzes Bein (heller Streifen) in c21. **Nicht vertauschen.**
+5. Zuletzt den TSOP38238 mit der runden Seite nach außen: OUT in a20, GND in a21, VS in a22.
+
+Das gelbe Kabel in e20 bleibt. Widerstand und Elko empfiehlt das Datenblatt, sie schützen den Empfänger vor Spannungsspitzen.
+
+**Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
+
+**Test:** `test_02_receiver` hochladen und eine Fernbedienung drücken, dann `test_03_sender`. Wo dort „KY-022“ steht, ist jetzt der TSOP38238 gemeint. Der TSOP hat keine eigene Leuchte, beim Empfang blinkt also nichts. Danach wieder das Hauptprogramm hochladen.
+
+Der ganze Aufbau nach Schritt 6:
+
+![Fertiger Aufbau nach Schritt 6](mega_complete_tsop.png)
 
 ## Programm hochladen und Ergebnis ansehen
 
@@ -133,3 +182,5 @@ Der ganze Aufbau nach Schritt 4 auf einen Blick:
 
 - Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm hat dort ein echtes Signal gelernt und gesendet, Reichweite etwa 2 bis 3 m mit einem 100-Ω-Widerstand bei passendem Winkel. Der später ergänzte Schutz gegen Störsignale lief bisher nur in der Simulation.
 - Lage der 5V- und GND-Buchsen: [Pinbelegung Arduino Mega 2560 Rev3](https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/Pinout-Mega2560rev3_latest.pdf). Ein Nachbau kann anders aussehen, daher zählt der Aufdruck.
+- Die Schritte 5 und 6 sind am Datenblatt geprüft, aber noch nicht auf echter Hardware getestet.
+- TSOP38238: Belegung OUT, GND, VS, 2,5 bis 5,5 V, 38 kHz, Empfangswinkel ±45°, Schutzbeschaltung 33 Ω bis 1 kΩ und mehr als 0,1 µF. Quelle: Vishay-Datenblatt „TSOP382.., TSOP384..“, Dokument 81733.
