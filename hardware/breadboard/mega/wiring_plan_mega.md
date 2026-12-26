@@ -184,5 +184,5 @@ Der ganze Aufbau nach Schritt 6:
 - Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm hat dort ein echtes Signal gelernt und gesendet, Reichweite etwa 2 bis 3 m mit einem 100-Ω-Widerstand bei passendem Winkel. Der später ergänzte Schutz gegen Störsignale lief bisher nur in der Simulation.
 - Lage der 5V- und GND-Buchsen: [Pinbelegung Arduino Mega 2560 Rev3](https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/Pinout-Mega2560rev3_latest.pdf). Ein Nachbau kann anders aussehen, daher zählt der Aufdruck.
 - Schritt 5 ist auf dem echten Mega gemessen (26.12.2026): mit drei 100-Ω-Widerständen, zusammen 33 Ω, höchstens 5 m Reichweite. Mit einem Widerstand waren es etwa 2 bis 3 m.
-- Schritt 6 ist am Datenblatt geprüft, aber noch nicht auf echter Hardware getestet.
+- Schritt 6 ist auf dem echten Mega aufgebaut (26.12.2026): `test_02_receiver` hat mit dem TSOP38238 ein Sony-Signal samt Wiederholung sauber empfangen (12 Bit, 25 Zeitwerte). Lernen und Senden mit dem Hauptprogramm ist damit noch nicht getestet.
 - TSOP38238: Belegung OUT, GND, VS, 2,5 bis 5,5 V, 38 kHz, Empfangswinkel ±45°, Schutzbeschaltung 33 Ω bis 1 kΩ und mehr als 0,1 µF. Quelle: Vishay-Datenblatt „TSOP382.., TSOP384..“, Dokument 81733.

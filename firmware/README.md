@@ -19,7 +19,8 @@ Getestet auf echter Hardware:
 | Programm | Arduino Mega 2560 | Arduino Nano |
 | --- | --- | --- |
 | 01 Taster und LED | läuft (25.12.2026) | offen |
-| 02 Empfänger | läuft (25.12.2026) | offen |
+| 02 Empfänger, mit KY-022 | läuft (25.12.2026) | offen |
+| 02 Empfänger, mit TSOP38238 | läuft (26.12.2026) | offen |
 | 03 Sender | läuft (25.12.2026) | offen |
 | 04 Lernen und Speichern | läuft (25.12.2026) | offen |
 | Hauptprogramm `unimote`, erste Fassung | lernt und sendet (25.12.2026) | offen, nur simuliert |
@@ -34,7 +35,7 @@ Gemessene Reichweite mit der TSAL4400 auf dem Mega, bei passendem Winkel:
 | 1 × 100 Ω | etwa 2 bis 3 m (25.12.2026) |
 | 3 × 100 Ω parallel | höchstens 5 m (26.12.2026) |
 
-Der Empfänger TSOP38238 als Ersatz für den KY-022 ist noch nicht auf echter Hardware getestet.
+Der TSOP38238 als Ersatz für den KY-022 hat im Test 02 ein Sony-Signal (12 Bit, 25 Zeitwerte) samt Wiederholung empfangen. Lernen und Senden mit dem Hauptprogramm ist mit ihm noch nicht getestet.
 
 **Bekanntes Problem:** Eine der ausprobierten Fernbedienungen wird nicht erkannt. Der Grund ist noch offen.
 
