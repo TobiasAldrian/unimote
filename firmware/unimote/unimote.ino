@@ -6,19 +6,20 @@
  * Verdrahtung:
  *   D2 -> Learn-Taster -> GND
  *   D3 -> Send-Taster -> GND
- *   D4 <- KY-022 Signal (S)
+ *   D4 <- TSOP38238 (OUT)
  *   D5 -> 330 Ohm -> Status-LED -> GND
- *   D9 -> 330 Ohm -> Basis 2N2222A, der die TSAL-LED schaltet
+ *   D9 -> 330 Ohm -> Basis 2N2222A, der die TSAL4400 schaltet
  *
  * Learn (D2): wartet bis zu 10 Sekunden auf ein IR-Signal und speichert es.
  *             3x kurzes Blinken = gespeichert, 10x schnelles Blinken = Fehler.
+ *             Nach einer Stoerung muss dasselbe Signal zweimal kommen.
  * Send (D3):  sendet den gespeicherten Code. Ohne Code: 10x schnelles Blinken.
  */
 
 // Diese Einstellungen muessen VOR dem #include stehen, sonst wirken sie nicht.
 #define RAW_BUFFER_LENGTH 504   // reicht genau fuer MAX_ZEITWERTE, siehe unten
 #define NO_LED_FEEDBACK_CODE    // kein automatisches Blinken durch IRremote
-#define IR_SEND_PIN 9           // Transistor mit TSAL-LED
+#define IR_SEND_PIN 9           // Transistor mit TSAL4400
 
 #include <IRremote.hpp>
 #include <EEPROM.h>
@@ -31,12 +32,15 @@ const uint8_t PIN_IR_EMPFAENGER = 4;
 const uint8_t PIN_STATUS_LED = 5;
 
 // ---------------------------------------------------------------- Einstellungen
-const unsigned long ENTPRELLZEIT_MS = 30;
+const uint8_t DRUCK_MS = 5;                   // so lange muss der Taster zu sein
+const uint8_t LOSLASS_MS = 20;                // und so lange offen, bis ein neuer Druck zaehlt
+const unsigned long SENDEPAUSE_MS = 50;       // trennt zwei Signale beim schnellen Druecken
 const unsigned long LERNZEIT_MS = 10000;      // so lange wartet Learn auf ein Signal
 const unsigned long WIEDERHOLFENSTER_MS = 300; // Suche nach einem gleichen zweiten Signal
-const uint16_t MIN_ZEITWERTE = 11;            // kuerzere Signale sind Stoerungen
+const unsigned long MAX_WIEDERHOLPAUSE_MS = 100; // laengere Pause = zweimal gedrueckt
+const uint16_t MIN_ZEITWERTE = 15;            // kuerzere Signale sind Stoerungen
 const uint8_t MAX_ZEITARTEN = 5;              // siehe istStoerung()
-const uint8_t TRAEGER_KHZ = 38;               // der KY-022 kann die Frequenz nicht messen
+const uint8_t TRAEGER_KHZ = 38;               // der Empfaenger kann die Frequenz nicht messen
 
 // ---------------------------------------------------------------- Speicherformat
 // Benutzt werden 1024 Byte EEPROM (beim Nano alles, beim Mega ein Viertel),
@@ -74,28 +78,53 @@ uint8_t aktiverPlatz = KEIN_PLATZ;
 enum Lernergebnis { GELERNT, KEIN_SIGNAL, SIGNAL_ZU_LANG, SPEICHERFEHLER };
 
 // ---------------------------------------------------------------- Taster
+// Senden und Lernen dauern laenger als ein schneller Tastendruck. Deshalb prueft
+// ein Timer die Taster jede Millisekunde im Hintergrund und merkt sich den Druck.
 struct Taster {
   uint8_t pin;
-  bool stabil;                   // entprellter Zustand, HIGH = losgelassen
-  bool letzterRohwert;
-  unsigned long letzteAenderung;
+  bool unten;                    // entprellter Zustand
+  uint8_t zaehler;               // Millisekunden, die der Pin schon anders ist
+  volatile bool gedrueckt;       // gemerkter Druck, noch nicht bearbeitet
 };
 
-Taster tasterLearn = { PIN_TASTER_LEARN, HIGH, HIGH, 0 };
-Taster tasterSend = { PIN_TASTER_SEND, HIGH, HIGH, 0 };
+Taster tasterLearn = { PIN_TASTER_LEARN, false, 0, false };
+Taster tasterSend = { PIN_TASTER_SEND, false, 0, false };
+
+void pruefeTaster(Taster &t) {
+  bool jetztUnten = digitalRead(t.pin) == LOW;
+  if (jetztUnten == t.unten) {
+    t.zaehler = 0;
+    return;
+  }
+  t.zaehler++;
+  if (t.zaehler >= (jetztUnten ? DRUCK_MS : LOSLASS_MS)) {
+    t.unten = jetztUnten;
+    t.zaehler = 0;
+    if (jetztUnten) {
+      t.gedrueckt = true;
+    }
+  }
+}
+
+// Timer 0 laeuft ohnehin fuer millis(), hier wird nur ein zweiter Zeitpunkt benutzt.
+ISR(TIMER0_COMPA_vect) {
+  pruefeTaster(tasterLearn);
+  pruefeTaster(tasterSend);
+}
 
 // Liefert genau einmal pro Tastendruck true.
 bool wurdeGedrueckt(Taster &t) {
-  bool rohwert = digitalRead(t.pin);
-  if (rohwert != t.letzterRohwert) {
-    t.letzterRohwert = rohwert;
-    t.letzteAenderung = millis();
+  if (!t.gedrueckt) {
+    return false;
   }
-  if (rohwert != t.stabil && millis() - t.letzteAenderung >= ENTPRELLZEIT_MS) {
-    t.stabil = rohwert;
-    return t.stabil == LOW;
-  }
-  return false;
+  t.gedrueckt = false;
+  return true;
+}
+
+// Waehrend Lernen und Blinken gedrueckte Tasten sollen danach nichts ausloesen.
+void vergissTastendruecke() {
+  tasterLearn.gedrueckt = false;
+  tasterSend.gedrueckt = false;
 }
 
 // ---------------------------------------------------------------- Status-LED
@@ -245,14 +274,77 @@ bool istStoerung(uint16_t anzahl) {
   uint8_t pausen = zaehleZeitarten(anzahl, 2);
   bool zufaellig = signale > 4 || pausen > erlaubtePausen;
   bool gleichmaessig = signale == 1 && pausen == 1;
-  return zufaellig || gleichmaessig;
+  // Kurze Signale enthalten zusammen noch weniger verschiedene Zeiten.
+  uint8_t erlaubteSumme = (anzahl < 19) ? 4 : (anzahl < 25) ? 5 : 7;
+  bool zuBunt = signale + pausen > erlaubteSumme;
+  return zufaellig || gleichmaessig || zuBunt;
 }
 
+// Mittelwert der kuerzesten Zeiten in Hundertstel eines 50-us-Schritts.
+// start = 0 prueft die "Licht an"-Zeiten, start = 1 die Pausen dazwischen.
+uint16_t kurzeZeit(uint8_t start) {
+  uint8_t kleinste = 255;
+  for (uint16_t i = start; i < kopf.anzahl; i += 2) {
+    kleinste = min(kleinste, zeitwerte[i]);
+  }
+  uint32_t summe = 0;
+  uint16_t anzahl = 0;
+  for (uint16_t i = start; i < kopf.anzahl; i += 2) {
+    if (zeitwerte[i] <= kleinste + 3) {
+      summe += zeitwerte[i];
+      anzahl++;
+    }
+  }
+  return summe * 100 / anzahl;
+}
+
+// Der Empfaenger macht "Licht an" etwas zu lang und die Pausen zu kurz. Beim
+// Senden kaeme derselbe Fehler am Geraet noch einmal dazu. Bei den meisten
+// Fernbedienungen sind die kuerzeste Licht-Zeit und die kuerzeste Pause gleich
+// lang, daran laesst sich der Fehler erkennen und ausgleichen.
+void gleicheEmpfaengerAus() {
+  int licht = kurzeZeit(0);
+  int pause = kurzeZeit(1);
+  if (licht < 800 || pause < 800 || abs(licht - pause) > 550) {
+    return;                                   // Protokoll mit ungleichen Zeiten
+  }
+  int8_t fehler = (licht - pause + (licht > pause ? 100 : -100)) / 200;
+  for (uint16_t i = 0; i < kopf.anzahl; i++) {
+    int wert = zeitwerte[i] + ((i & 1) ? fehler : -fehler);
+    zeitwerte[i] = min(wert, 255);
+  }
+}
+
+// Merkt sich das gerade empfangene Signal samt Kopfdaten im Arbeitsspeicher.
+void uebernimmSignal(uint16_t anzahl) {
+  kopf.anzahl = anzahl;
+  kopf.traegerKHz = TRAEGER_KHZ;
+  kopf.wiederholungen = 0;
+  kopf.pauseMs = 0;
+  IrReceiver.compensateAndStoreIRResultInArray(zeitwerte);
+  gleicheEmpfaengerAus();
+}
+
+// Kam dasselbe Signal gleich noch einmal, wird es spaeter dreimal gesendet.
+// Nach einer laengeren Pause wurde die Taste zweimal gedrueckt, dann nicht:
+// Dreimal Ein/Aus wuerde das Geraet mehrmals umschalten.
+void merkeWiederholung() {
+  unsigned long pause = (unsigned long)IrReceiver.decodedIRData.initialGapTicks * MICROS_PER_TICK / 1000;
+  if (pause <= MAX_WIEDERHOLPAUSE_MS) {
+    kopf.wiederholungen = 2;
+    kopf.pauseMs = pause;
+  }
+}
+
+// In ruhiger Umgebung genuegt ein Signal. Wurde vorher eine Stoerung empfangen,
+// zum Beispiel von einem Handy, muss dasselbe Signal zweimal kommen: Taste
+// halten oder noch einmal druecken.
 Lernergebnis lerneSignal() {
   uint8_t neueLaufnummer = (aktiverPlatz == KEIN_PLATZ) ? 0 : kopf.laufnummer + 1;
   unsigned long start = millis();
   bool empfangen = false;
-  bool stoerungGemeldet = false;
+  bool stoerungErkannt = false;
+  bool hatKandidat = false;                   // ein Signal wartet auf Bestaetigung
 
   starteEmpfang();
   while (!empfangen) {
@@ -266,20 +358,23 @@ Lernergebnis lerneSignal() {
     // rawlen zaehlt einen leeren Eintrag am Anfang mit, daher -1.
     uint16_t anzahl = IrReceiver.decodedIRData.rawlen - 1;
     if (istStoerung(anzahl)) {
-      if (!stoerungGemeldet) {
-        Serial.println(F("Stoerung oder unvollstaendiges Signal, warte weiter."));
-        stoerungGemeldet = true;
+      // 1 bis 3 Zeitwerte: Rest eines Signals oder Halten der Taste (NEC).
+      if (!stoerungErkannt && anzahl > 3) {
+        Serial.println(F("Stoerung erkannt, das Signal muss jetzt zweimal kommen."));
+        stoerungErkannt = true;
       }
     } else if (IrReceiver.irparams.OverflowFlag) {
       IrReceiver.stop();
       return SIGNAL_ZU_LANG;
-    } else {
-      kopf.anzahl = anzahl;
-      kopf.traegerKHz = TRAEGER_KHZ;
-      kopf.wiederholungen = 0;
-      kopf.pauseMs = 0;
-      IrReceiver.compensateAndStoreIRResultInArray(zeitwerte);
+    } else if (!stoerungErkannt) {
+      uebernimmSignal(anzahl);
       empfangen = true;
+    } else if (hatKandidat && istGleichesSignal()) {
+      merkeWiederholung();
+      empfangen = true;
+    } else {
+      uebernimmSignal(anzahl);
+      hatKandidat = true;
     }
     IrReceiver.resume();
   }
@@ -291,11 +386,7 @@ Lernergebnis lerneSignal() {
   while (millis() - start < WIEDERHOLFENSTER_MS) {
     if (IrReceiver.available()) {
       if (istGleichesSignal()) {
-        unsigned long pause = (unsigned long)IrReceiver.decodedIRData.initialGapTicks * MICROS_PER_TICK / 1000;
-        if (pause <= 255) {
-          kopf.wiederholungen = 2;
-          kopf.pauseMs = pause;
-        }
+        merkeWiederholung();
       }
       break;
     }
@@ -324,6 +415,7 @@ void behandleLearn() {
     Serial.print(F("Gelernt und gespeichert, Zeitwerte: "));
     Serial.println(kopf.anzahl);
     meldeErfolg();
+    vergissTastendruecke();
     return;
   }
   if (ergebnis == KEIN_SIGNAL) {
@@ -335,17 +427,20 @@ void behandleLearn() {
   }
   ladeCode();                                 // der alte Code gilt weiter
   meldeFehler();
+  vergissTastendruecke();
 }
 
 void behandleSend() {
   if (!ladeCode()) {
     Serial.println(F("Kein Code gespeichert."));
     meldeFehler();
+    vergissTastendruecke();
     return;
   }
   Serial.println(F("SEND"));
   Serial.flush();                             // serielle Interrupts stoeren das Timing
   sendeCode();
+  delay(SENDEPAUSE_MS);
 }
 
 void setup() {
@@ -360,6 +455,8 @@ void setup() {
   IrReceiver.setReceivePin(PIN_IR_EMPFAENGER); // Empfang laeuft nur waehrend Learn
   pinMode(PIN_IR_EMPFAENGER, INPUT_PULLUP);    // haelt den Pin bei losem Kabel ruhig
   IrSender.begin();                            // nutzt IR_SEND_PIN
+  OCR0A = 128;                                 // Tasterpruefung einschalten
+  TIMSK0 |= _BV(OCIE0A);
   Serial.println(ladeCode() ? F("Gespeicherter Code gefunden.") : F("Noch kein Code gespeichert."));
 }
 

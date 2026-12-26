@@ -25,13 +25,20 @@ Getestet auf echter Hardware:
 | 04 Lernen und Speichern | läuft (25.12.2026) | offen |
 | Hauptprogramm `unimote`, mit KY-022 | lernt und sendet (25.12.2026) | offen, nur simuliert |
 | Hauptprogramm `unimote`, mit TSOP38238 | lernt und sendet (26.12.2026) | lernt, speichert und sendet am 9-V-Block (26.12.2026) |
-| Wirkung des Schutzes gegen Störsignale | nur simuliert | nur simuliert |
+| Hauptprogramm `unimote`, aktuelle Fassung auf der Lochrasterplatine | offen | lernt und sendet am 9-V-Block (27.12.2026) |
 
 Im Sendetest kam der gesendete NEC-Code (Adresse 0x7F00, Kommando 0x0A) am KY-022 genau so wieder an.
 
-Auf dem Nano läuft die aktuelle Fassung mit Störschutz. Beim Lernen sollte kein Handy in der Nähe liegen, denn manche Handys senden selbst Infrarot und stören.
+Diese Neuerungen der aktuellen Fassung sind einzeln nur in der Simulation geprüft:
 
-Gemessene Reichweite mit der TSAL4400 und dem KY-022 auf dem Mega, bei passendem Winkel. Am Nano ist sie noch nicht gemessen:
+- Nach einer erkannten Störung muss dasselbe Signal zweimal kommen, bevor es gespeichert wird.
+- Tastendrücke gehen während des Sendens nicht verloren.
+- Schnelles Doppeldrücken beim Lernen führt nicht zu dreifachem Senden.
+- Der Zeitfehler des IR-Empfängers wird ausgeglichen.
+
+Beim Lernen sollte kein Handy in der Nähe liegen, denn manche Handys senden selbst Infrarot und stören.
+
+Gemessene Reichweite mit der TSAL4400 und dem KY-022 auf dem Mega, bei passendem Winkel. Am Nano und auf der Lochrasterplatine ist sie noch nicht gemessen:
 
 | Vorwiderstand der IR-LED | Reichweite |
 | --- | --- |
@@ -43,10 +50,3 @@ Der TSOP38238 als Ersatz für den KY-022 hat im Test 02 ein Sony-Signal (12 Bit,
 **Bekannt:** Eine der ausprobierten Fernbedienungen wurde mit dem KY-022 nicht erkannt. Mit dem TSOP38238 funktioniert sie. Der Grund ist nicht geklärt.
 
 Einen Nano ohne funktionierenden USB-Anschluss kann man [über einen Mega programmieren](../hardware/breadboard/mega/program_nano_with_mega.md). So kam auch das Hauptprogramm auf den getesteten Nano (26.12.2026).
-
-Das aktuelle Hauptprogramm kompiliert für beide Boards:
-
-| Board | Flash | RAM |
-| --- | --- | --- |
-| Arduino Nano | 5492 Byte | 1315 Byte |
-| Arduino Mega 2560 | 6304 Byte | 1315 Byte |
