@@ -6,7 +6,7 @@ Hier liegen die Arduino-Sketches für Unimote.
 | --- | --- |
 | [`unimote/`](unimote/) | Hauptprogramm: lernen, speichern und senden |
 | [`tests/test_01_buttons_led/`](tests/test_01_buttons_led/) | Taster und Status-LED |
-| [`tests/test_02_receiver/`](tests/test_02_receiver/) | IR-Empfänger KY-022 |
+| [`tests/test_02_receiver/`](tests/test_02_receiver/) | IR-Empfänger (TSOP38238 oder KY-022) |
 | [`tests/test_03_sender/`](tests/test_03_sender/) | IR-Sender mit Selbstkontrolle über den Empfänger |
 | [`tests/test_04_learn_store/`](tests/test_04_learn_store/) | Signal lernen und im EEPROM speichern |
 
@@ -39,6 +39,8 @@ Gemessene Reichweite mit der TSAL4400 und dem KY-022 auf dem Mega, bei passendem
 Der TSOP38238 als Ersatz für den KY-022 hat im Test 02 ein Sony-Signal (12 Bit, 25 Zeitwerte) samt Wiederholung empfangen. Im Gesamttest mit Hauptprogramm, TSAL4400 und drei 100-Ω-Widerständen klappten Lernen und Senden.
 
 **Bekannt:** Eine der ausprobierten Fernbedienungen wurde mit dem KY-022 nicht erkannt. Mit dem TSOP38238 funktioniert sie. Der Grund ist nicht geklärt.
+
+Einen Nano ohne funktionierenden USB-Anschluss kann man [über einen Mega programmieren](../hardware/breadboard/mega/program_nano_with_mega.md). Auch dieser Weg ist noch nicht auf echter Hardware getestet.
 
 Das aktuelle Hauptprogramm kompiliert für beide Boards:
 

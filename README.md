@@ -27,15 +27,15 @@ Unimote speichert immer genau einen Code. Ein neu gelernter Code ersetzt den alt
 | Bauteil | Aufgabe |
 | --- | --- |
 | Arduino Nano (ATmega328P) | Steuerung und Speicher (1024 Byte EEPROM) |
-| TSOP38238 (oder Modul KY-022) | IR-Empfänger |
+| TSOP38238 | IR-Empfänger |
 | IR-LED TSAL4400 (3 mm, 940 nm) mit Transistor 2N2222A | IR-Sender |
 | 2 Taster | Learn und Send |
 | Grüne LED | Statusanzeige |
 | 9-V-Block mit Schalter | Stromversorgung |
 
-Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Beides kann sich bis zum Ende der Tests noch ändern.
+Der [Anschlussplan](hardware/breadboard/wiring_plan.md) zeigt Pinbelegung und Verdrahtung am Breadboard, die [Teileliste](hardware/parts_list.md) alle Bauteile. Mit einem Nano ist der Aufbau noch nicht getestet, er kann sich also noch ändern.
 
-Der Prototyp entsteht vorerst mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md). Für das fertige Gerät ist weiterhin ein Nano geplant, weil der Mega zu groß ist.
+Getestet ist dieselbe Schaltung bisher mit einem Arduino Mega, dafür gibt es einen [eigenen Anschlussplan](hardware/breadboard/mega/wiring_plan_mega.md). Für das fertige Gerät ist ein Nano geplant, weil der Mega zu groß ist.
 
 ## Software
 

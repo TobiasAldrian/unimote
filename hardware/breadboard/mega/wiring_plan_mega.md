@@ -1,6 +1,6 @@
 # Unimote: Anschlussplan mit Arduino Mega
 
-Dieser Plan ist der Ersatz, solange kein funktionierender Nano da ist. Für das fertige Gerät braucht es wieder einen Nano, denn der Mega ist zu groß.
+Dieser Plan ist der Ersatz, solange kein programmierter Nano da ist. Für das fertige Gerät braucht es wieder einen Nano, denn der Mega ist zu groß.
 
 Der Aufbau hat sechs Schritte, jeder mit eigenem Bild:
 
@@ -11,7 +11,9 @@ Der Aufbau hat sechs Schritte, jeder mit eigenem Bild:
 5. Mehr Reichweite mit drei Widerständen
 6. Empfänger TSOP38238 statt KY-022 (wahlweise)
 
-Der Strom kommt nur über das USB-Kabel. Die 9V-Batterie kommt erst mit dem neuen Nano dazu.
+Der Strom kommt nur über das USB-Kabel. Die 9V-Batterie kommt erst mit dem Nano dazu.
+
+Wie es danach weitergeht: [Alten Nano über den Mega programmieren](program_nano_with_mega.md), dann „Umzug vom Mega“ im [Nano-Plan](../wiring_plan.md).
 
 ## Was beim Mega anders ist
 
