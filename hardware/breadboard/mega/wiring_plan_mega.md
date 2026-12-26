@@ -106,7 +106,7 @@ Erst bauen, wenn der Transistor gemessen ist (Messung 1b im Nano-Plan).
 2. Violett: Mega Pin 9 → e25.
 3. Widerstand 330 Ω: c25 → c30 (Basis).
 4. Schwarz: a29 (Emitter) → untere Minus-Schiene.
-5. TSAL-LED: **kurzes** Bein in a31, **langes** Bein in a32. Die Beine vorher vorsichtig um 90° biegen, sodass die LED waagrecht über die untere Kante nach außen schaut, in dieselbe Richtung wie der Empfänger.
+5. TSAL-LED (TSAL4400): **kurzes** Bein in a31, **langes** Bein in a32. Die Beine vorher vorsichtig um 90° biegen, sodass die LED waagrecht über die untere Kante nach außen schaut, in dieselbe Richtung wie der Empfänger.
 6. Widerstand 100 Ω: b32 → b36.
 7. Rot: a36 → untere Plus-Schiene.
 8. Elko 100 µF bei Spalte 27: langes Bein in die untere Plus-Schiene, kurzes Bein (Seite mit dem hellen Streifen) in die untere Minus-Schiene. **Nicht vertauschen**, ein verpolter Elko kann platzen. Er liefert Strom für die kurzen Sendeimpulse.
@@ -130,7 +130,7 @@ Der ganze Aufbau nach Schritt 4 auf einen Blick:
 
 Der erste Widerstand bleibt, wo er ist. In Reihe b oder c ist er gleich gut. Das Bein in d32 darf das Transistorbein in d31 nicht berühren.
 
-Drei gleiche Widerstände nebeneinander wirken wie einer mit rund 33 Ω. Der Strom durch die LED steigt von etwa 35 auf 100 mA. Das ergibt rechnerisch die 1,7-fache Reichweite. Mehr als drei nicht einsetzen: Bliebe Pin 9 durch einen Fehler dauernd an, wäre die LED sonst überlastet.
+Drei gleiche Widerstände nebeneinander wirken wie einer mit rund 33 Ω. Der Strom durch die LED steigt von etwa 35 auf 100 mA. Das ergibt rechnerisch die 1,7-fache Reichweite. Für die TSAL4400 ist das erlaubt: Beim Senden fließt der Strom nur in kurzen Pulsen, dafür sind 200 mA zulässig. Mehr als drei nicht einsetzen: Schon mit drei liegt der Strom am Grenzwert für Dauerbetrieb (100 mA), falls Pin 9 durch einen Fehler an bliebe.
 
 **Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 

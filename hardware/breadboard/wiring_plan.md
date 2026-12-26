@@ -25,7 +25,7 @@ Die Pins bleiben wie ursprünglich geplant. IRremote 4.7.1 fragt den Empfänger 
 ## Teile
 
 - Arduino Nano, KY-022, 2 Taster, grüne LED, Jumperkabel
-- 1 × TSAL-Infrarot-LED (statt des KY-005, mit Transistor für mehr Reichweite)
+- 1 × Infrarot-LED TSAL4400 (statt des KY-005, mit Transistor für mehr Reichweite)
 - 1 × Transistor 2N2222A aus dem Elegoo-Kit
 - 2 × 330 Ω (orange-orange-schwarz-schwarz-braun): grüne LED und Transistor
 - 3 × 100 Ω (braun-schwarz-schwarz-schwarz-braun): IR-LED
@@ -204,12 +204,12 @@ IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Di
 | Teil | Wert | Quelle |
 |---|---|---|
 | KY-022 | 3,3 bis 5 V, 0,4 bis 1,5 mA, 38 kHz | [Joy-IT](https://sensorkit.joy-it.net/en/sensors/ky-022) |
-| TSAL-LED (TSAL6100, 6200 und 6400 sind elektrisch gleich) | 940 nm, 100 mA Dauerstrom, 200 mA Pulsstrom, etwa 1,35 V bei 100 mA | [Vishay TSAL6200](https://electro-tech-online.com/custompdfs/2010/12/tsal6200.pdf) |
+| TSAL4400 | 3 mm, 940 nm, 100 mA Dauerstrom, 200 mA Pulsstrom, höchstens 160 mW, etwa 1,35 V bei 100 mA | [Vishay TSAL4400](https://www.vishay.com/docs/81006/tsal4400.pdf) |
 | PN2222 (Vergleichstyp zum 2N2222A) | höchstens 600 mA | [onsemi](https://www.onsemi.com/pdf/datasheet/pn2222t-d.pdf) |
 | Nano V3 (AZ-Delivery) | VIN 7 bis 12 V, 20 mA pro Pin | Anleitung von AZ-Delivery |
 
 - **IR-LED mit 1 × 100 Ω:** (5 V − 1,3 V − 0,2 V) / 100 Ω ≈ 35 mA.
-- **IR-LED mit 3 × 100 Ω parallel:** (5 V − 1,35 V − 0,3 V) / 33 Ω ≈ 100 mA. Das hält die LED sogar dauerhaft aus, gesendet wird nur in kurzen Pulsen.
+- **IR-LED mit 3 × 100 Ω parallel:** (5 V − 1,35 V − 0,3 V) / 33 Ω ≈ 100 mA. Das ist der Grenzwert für Dauerstrom. Gesendet wird nur in kurzen Pulsen, dafür sind 200 mA erlaubt. Mehr als drei Widerstände daher nicht einsetzen.
 - **D9 zur Basis:** (4,5 V − 0,8 V) / 330 Ω ≈ 11 mA, also unter der Grenze von 20 mA.
 - **D5 mit LED:** (5 V − 2 V) / 330 Ω ≈ 9 mA.
 - **LED auf dem KY-022:** Sie flackert beim Empfang von selbst. Das ist Hardware auf dem Modul und kein Fehler im Programm.
@@ -218,10 +218,11 @@ IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Di
 
 Ziel ist normale Zimmerdistanz. Gemessen wird am fertigen Aufbau, erst mit einem und dann mit drei 100-Ω-Widerständen. Die TSAL-LED strahlt gebündelt nach vorne, daher beim Test auf das Gerät zielen.
 
-Welche TSAL-Type verbaut ist, bestimmt den Winkel. Werte bei 100 mA laut Vishay:
+Verbaut ist die TSAL4400 (3 mm). Zum Vergleich andere TSAL-Typen mit 5 mm, Werte bei 100 mA laut Vishay:
 
-| Type | Winkel | Lichtstärke nach vorne, typisch |
-|---|---|---|
-| [TSAL6100](https://wwwlegacy.vishay.com/docs/81009/tsal6100.pdf) | ±10° | 170 mW/sr |
-| [TSAL6200](https://electro-tech-online.com/custompdfs/2010/12/tsal6200.pdf) | ±17° | 60 mW/sr |
-| [TSAL6400](https://www.vishay.com/docs/81011/tsal6400.pdf) | ±25° | 50 mW/sr |
+| Type | Winkel | Lichtstärke nach vorne, typisch | Reichweite, rechnerisch |
+|---|---|---|---|
+| [TSAL4400](https://www.vishay.com/docs/81006/tsal4400.pdf) (verbaut) | ±25° | 36 mW/sr | 1 |
+| [TSAL6400](https://www.vishay.com/docs/81011/tsal6400.pdf) | ±25° | 50 mW/sr | 1,2-fach |
+| [TSAL6200](https://electro-tech-online.com/custompdfs/2010/12/tsal6200.pdf) | ±17° | 60 mW/sr | 1,3-fach |
+| [TSAL6100](https://wwwlegacy.vishay.com/docs/81009/tsal6100.pdf) | ±10° | 170 mW/sr | 2,2-fach |
