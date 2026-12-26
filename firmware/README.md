@@ -27,7 +27,14 @@ Getestet auf echter Hardware:
 
 Im Sendetest kam der gesendete NEC-Code (Adresse 0x7F00, Kommando 0x0A) am KY-022 genau so wieder an.
 
-Die Reichweite lag bei etwa 2 bis 3 m, mit einem 100-Ω-Widerstand und passendem Winkel.
+Gemessene Reichweite mit der TSAL4400 auf dem Mega, bei passendem Winkel:
+
+| Vorwiderstand der IR-LED | Reichweite |
+| --- | --- |
+| 1 × 100 Ω | etwa 2 bis 3 m (25.12.2026) |
+| 3 × 100 Ω parallel | höchstens 5 m (26.12.2026) |
+
+Der Empfänger TSOP38238 als Ersatz für den KY-022 ist noch nicht auf echter Hardware getestet.
 
 **Bekanntes Problem:** Eine der ausprobierten Fernbedienungen wird nicht erkannt. Der Grund ist noch offen.
 

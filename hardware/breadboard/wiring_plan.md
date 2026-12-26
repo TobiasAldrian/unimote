@@ -218,6 +218,8 @@ IR-LED und Empfänger sitzen an derselben Kante und schauen vom Benutzer weg. Di
 
 Ziel ist normale Zimmerdistanz. Gemessen wird am fertigen Aufbau, erst mit einem und dann mit drei 100-Ω-Widerständen. Die TSAL-LED strahlt gebündelt nach vorne, daher beim Test auf das Gerät zielen.
 
+Gemessen am Aufbau mit dem Mega: etwa 2 bis 3 m mit einem Widerstand, höchstens 5 m mit drei.
+
 Verbaut ist die TSAL4400 (3 mm). Zum Vergleich andere TSAL-Typen mit 5 mm, Werte bei 100 mA laut Vishay:
 
 | Type | Winkel | Lichtstärke nach vorne, typisch | Reichweite, rechnerisch |

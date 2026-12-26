@@ -85,7 +85,7 @@ Das lange Bein der LED ist Plus, das kurze Minus. Verkehrt herum bleibt sie dunk
 
 ![Schritt 3](mega_step_3_receiver.png)
 
-1. Das Modul steht senkrecht im Breadboard. Die Seite mit dem schwarzen Empfängerbauteil zeigt nach außen. S in a20, Mitte (+) in a21, „−“ in a22. Immer nach dem Aufdruck am Modul prüfen, nicht nach der Position.
+1. Das Modul steht senkrecht im Breadboard. Die Seite mit dem schwarzen Empfängerbauteil zeigt nach außen. S in a20, Mitte (+) in a21, „−“ in a22. Immer nach dem Aufdruck am Modul prüfen, nicht nach der Position. Liegt „−“ links und S rechts, sitzt „−“ in Spalte 20 und S in Spalte 22. Dann Gelb nach e22 und Schwarz nach c20 stecken.
 2. Gelb: Mega Pin 4 → e20.
 3. Rot: b21 → untere Plus-Schiene.
 4. Schwarz: c22 → untere Minus-Schiene.
@@ -144,23 +144,24 @@ Bringen die zwei Widerstände nichts, USB abziehen, den Transistor um 180° dreh
 
 Der Tausch macht das Gerät kleiner. Die Reichweite beim Senden ändert er nicht, denn der Empfänger wird nur zum Lernen gebraucht.
 
-**Achtung:** Beim TSOP38238 sind Plus und Minus anders angeordnet als am KY-022. Ohne die Kabel umzustecken wäre er verpolt und könnte kaputtgehen.
+**Achtung:** Beim TSOP38238 sind Plus und Minus anders angeordnet als am KY-022. Einfach an denselben Platz gesteckt wäre er verpolt und könnte kaputtgehen.
 
-| Loch | KY-022 | TSOP38238, runde Seite zu dir, Beine nach unten |
+| Loch | KY-022 wie in Schritt 3 | TSOP38238, runde Seite zu dir, Beine nach unten |
 |---|---|---|
 | a20 | S | links: OUT |
 | a21 | + | Mitte: GND (Minus) |
 | a22 | − | rechts: VS (Plus) |
 
-USB abziehen, KY-022 herausnehmen, dann:
+USB abziehen und den KY-022 herausnehmen. Dann die drei Kabel, die zu ihm geführt haben, am Breadboard herausziehen und neu stecken. So stimmt es auch, wenn sie vorher anders angeordnet waren.
 
-1. Rot: das Ende in b21 nach b26 umstecken. Das andere Ende bleibt in der unteren Plus-Schiene.
-2. Schwarz: das Ende in c22 nach b21 umstecken. Das andere Ende bleibt in der unteren Minus-Schiene.
-3. Widerstand 100 Ω: d22 → d26.
-4. Elko 10 µF: langes Bein in c22, kurzes Bein (heller Streifen) in c21. **Nicht vertauschen.**
-5. Zuletzt den TSOP38238 mit der runden Seite nach außen: OUT in a20, GND in a21, VS in a22.
+1. Gelb: Mega Pin 4 → e20.
+2. Schwarz (Minus): untere Minus-Schiene → b21.
+3. Rot (Plus): untere Plus-Schiene → b26.
+4. Widerstand 100 Ω: d22 → d26.
+5. Elko 10 µF: langes Bein in c22, kurzes Bein (heller Streifen) in c21. **Nicht vertauschen.**
+6. Zuletzt den TSOP38238 mit der runden Seite nach außen: OUT in a20, GND in a21, VS in a22.
 
-Das gelbe Kabel in e20 bleibt. Widerstand und Elko empfiehlt das Datenblatt, sie schützen den Empfänger vor Spannungsspitzen.
+Spalte 22 bekommt den Strom nur über den Widerstand, dort steckt kein rotes Kabel. Die Kabelfarben dürfen anders sein, es zählt, wohin das andere Ende führt. Widerstand und Elko empfiehlt das Datenblatt, sie schützen den Empfänger vor Spannungsspitzen.
 
 **Kontrolle:** Vergleichen, Piepstest, Foto. Erst nach dem OK das USB-Kabel anstecken.
 
@@ -182,5 +183,6 @@ Der ganze Aufbau nach Schritt 6:
 
 - Alle Testprogramme und das Hauptprogramm `firmware/unimote` kompilieren für den Mega (ATmega2560). Auf einem echten Mega sind Test 01 bis 04 bestanden. Das Hauptprogramm hat dort ein echtes Signal gelernt und gesendet, Reichweite etwa 2 bis 3 m mit einem 100-Ω-Widerstand bei passendem Winkel. Der später ergänzte Schutz gegen Störsignale lief bisher nur in der Simulation.
 - Lage der 5V- und GND-Buchsen: [Pinbelegung Arduino Mega 2560 Rev3](https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/Pinout-Mega2560rev3_latest.pdf). Ein Nachbau kann anders aussehen, daher zählt der Aufdruck.
-- Die Schritte 5 und 6 sind am Datenblatt geprüft, aber noch nicht auf echter Hardware getestet.
+- Schritt 5 ist auf dem echten Mega gemessen (26.12.2026): mit drei 100-Ω-Widerständen, zusammen 33 Ω, höchstens 5 m Reichweite. Mit einem Widerstand waren es etwa 2 bis 3 m.
+- Schritt 6 ist am Datenblatt geprüft, aber noch nicht auf echter Hardware getestet.
 - TSOP38238: Belegung OUT, GND, VS, 2,5 bis 5,5 V, 38 kHz, Empfangswinkel ±45°, Schutzbeschaltung 33 Ω bis 1 kΩ und mehr als 0,1 µF. Quelle: Vishay-Datenblatt „TSOP382.., TSOP384..“, Dokument 81733.
